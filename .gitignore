@@ -276,3 +276,6 @@ keynote copy*.html
 # Local research deep-dives (kept locally, never published)
 docs/research/2026-07-06-ecc-wshobson-deep-dive.md
 docs/research/2026-07-30-anthropic-guide-comparison/
+
+# n8n port runtime (installed n8n + its database)
+n8n/.runtime/

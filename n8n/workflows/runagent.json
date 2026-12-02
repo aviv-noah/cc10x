@@ -1,0 +1,96 @@
+{
+  "id": "cc10xRunAgent001",
+  "name": "cc10x - Run Agent",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1a86176e-05c9-4de0-bcf1-60ee4ed89910",
+      "name": "Input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "agent"
+            },
+            {
+              "name": "task"
+            },
+            {
+              "name": "workspace"
+            },
+            {
+              "name": "runId"
+            },
+            {
+              "name": "contextFiles"
+            },
+            {
+              "name": "extra"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "94d23229-8137-4fc6-8e6c-05da984c2dea",
+      "name": "Copilot CLI",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" {{ JSON.stringify($json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "16bf11a5-803a-4fdc-bb95-d1d441799e76",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{ json: JSON.parse($json.stdout) }];"
+      }
+    }
+  ],
+  "connections": {
+    "Input": {
+      "main": [
+        [
+          {
+            "node": "Copilot CLI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copilot CLI": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}

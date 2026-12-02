@@ -1,0 +1,500 @@
+{
+  "id": "cc10xEntry000001",
+  "name": "cc10x - Entry (/cc10x)",
+  "active": true,
+  "nodes": [
+    {
+      "id": "8bb0d7b8-8a91-42bd-bab8-7ccff6d7c896",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cc10x",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "6fcf2c21-443a-4530-9e4a-bdfd54fbb701"
+    },
+    {
+      "id": "1a9d653f-b415-48ed-a495-685f05bfba9e",
+      "name": "Normalize",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "14323810-792e-48c1-957f-fafb15836fcb",
+              "name": "request",
+              "value": "={{ ($json.body.request || '').replace(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):\\s*/i, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "dada31fc-a9de-4ef6-919c-fd4904ba5141",
+              "name": "workflow",
+              "value": "={{ ((($json.body.request || '').match(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):/i) || [])[1] || $json.body.workflow || '').toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "c7a7f564-edc3-4f63-ad2f-f1f3ba3189d5",
+              "name": "workspace",
+              "value": "={{ $json.body.workspace }}",
+              "type": "string"
+            },
+            {
+              "id": "cb0148db-e684-400f-96b9-d3ba046b5863",
+              "name": "runId",
+              "value": "={{ $now.toFormat('yyyyMMdd-HHmmss') }}-{{ $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "a6ec335e-a33a-4a8d-a1a0-dc6deb9595ef",
+      "name": "Workflow given?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "49d4f030-f080-45b0-8915-5c1a58e6f51f",
+              "leftValue": "={{ !!$json.workflow }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0b169682-dc5c-41f6-b58b-e8ae929bb623",
+      "name": "Router",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        120
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xRunAgent001",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "router",
+            "task": "={{ $('Normalize').first().json.request }}",
+            "workspace": "={{ $('Normalize').first().json.workspace }}",
+            "runId": "={{ $('Normalize').first().json.runId }}",
+            "contextFiles": "",
+            "extra": ""
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "agent",
+              "displayName": "agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "workspace",
+              "displayName": "workspace",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "runId",
+              "displayName": "runId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contextFiles",
+              "displayName": "contextFiles",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "extra",
+              "displayName": "extra",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e624272a-07ec-4374-94f3-fa52f412c0ec",
+      "name": "Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a0ee05b-a9d9-47ce-b651-36dd1f7afab9",
+              "name": "request",
+              "value": "={{ $('Normalize').first().json.request }}",
+              "type": "string"
+            },
+            {
+              "id": "fb9f705e-03f3-4c74-aaa3-8aea2dc4a9d2",
+              "name": "workspace",
+              "value": "={{ $('Normalize').first().json.workspace }}",
+              "type": "string"
+            },
+            {
+              "id": "57c401a3-ecb7-4045-bc95-ca6ab17a7182",
+              "name": "runId",
+              "value": "={{ $('Normalize').first().json.runId }}",
+              "type": "string"
+            },
+            {
+              "id": "68e585cd-9bdf-4c4c-a01d-6cf1ec3f7297",
+              "name": "workflow",
+              "value": "={{ $('Normalize').first().json.workflow || $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "aa55f72c-bd30-449c-acd2-90258a13762f",
+      "name": "Pick Workflow",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ Math.max(0, [\"ORIENT\",\"BUILD\",\"DEBUG\",\"REVIEW\",\"PLAN\",\"QA\",\"TRIAGE\"].indexOf($json.workflow)) }}"
+      }
+    },
+    {
+      "id": "e816a40d-e172-4d96-9aa3-7718630ae573",
+      "name": "ORIENT",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        -420
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xOrient00001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9fcdc580-dc46-4254-95ce-4e19d1ae6054",
+      "name": "BUILD",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        -280
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xBuild000001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e8b47c56-57f9-4d88-b8c4-839f7a25d695",
+      "name": "DEBUG",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        -140
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xDebug000001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1ddb271a-af27-4251-8445-316e4748e8de",
+      "name": "REVIEW",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xReview00001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a4489f07-b7a6-436c-994a-dfbfa33d70d7",
+      "name": "PLAN",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        140
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xPlan0000001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a1cdf089-550c-4333-b9cc-1d65f41cd87a",
+      "name": "QA",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        280
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xQa000000001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0c36ff8b-cca9-428c-9698-77ee30a2a27f",
+      "name": "TRIAGE",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        420
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xTriage00001",
+          "mode": "id"
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize": {
+      "main": [
+        [
+          {
+            "node": "Workflow given?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow given?": {
+      "main": [
+        [
+          {
+            "node": "Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router": {
+      "main": [
+        [
+          {
+            "node": "Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Context": {
+      "main": [
+        [
+          {
+            "node": "Pick Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Workflow": {
+      "main": [
+        [
+          {
+            "node": "ORIENT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "BUILD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DEBUG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "REVIEW",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PLAN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "QA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TRIAGE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}
