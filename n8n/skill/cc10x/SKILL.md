@@ -1,6 +1,6 @@
 ---
 name: cc10x
-description: Run the cc10x loop (local n8n + Copilot CLI) on the current repo. Use when the user types /cc10x or asks to run a request through cc10x. Optional prefix BUILD:|DEBUG:|REVIEW:|PLAN:|QA:|TRIAGE:|ORIENT: forces a workflow.
+description: "Run the cc10x loop (local n8n + Copilot CLI) on the current repo. Use when the user types /cc10x or asks to run a request through cc10x. An optional prefix (BUILD, DEBUG, REVIEW, PLAN, QA, TRIAGE or ORIENT followed by a colon) forces a workflow."
 ---
 
 # cc10x (n8n)
