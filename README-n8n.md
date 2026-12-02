@@ -11,7 +11,7 @@ Requirements: Node 20+, Copilot CLI on `PATH` and logged in (`copilot`, then `/l
 
 ```powershell
 C:\intel-repos\cc10x-modified\n8n\start.ps1          # installs n8n into n8n\.runtime, imports the flows, starts on 127.0.0.1:5678
-Copy-Item C:\intel-repos\cc10x-modified\n8n\cc10x.prompt.md "$env:APPDATA\Code\User\prompts\"
+Copy-Item -Recurse -Force C:\intel-repos\cc10x-modified\n8n\skill\cc10x "$env:USERPROFILE\.copilot\skills\"
 ```
 
 Open http://127.0.0.1:5678 once to create the local n8n owner account. Leave `start.ps1` running.
@@ -23,7 +23,8 @@ Moving to v3 means running the Docker image, with Copilot CLI and your repos ava
 
 ## Use
 
-In Copilot Chat (Agent mode), in any workspace:
+`/cc10x` is a personal skill (`~\.copilot\skills\cc10x`), so it works in VS Code Copilot Chat (Agent mode),
+the Agent Sessions chats and Copilot CLI, in any repo:
 
 ```
 /cc10x add a --verbose flag to the CLI
