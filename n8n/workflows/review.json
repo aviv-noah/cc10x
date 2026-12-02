@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "fa6052a5-f890-47ca-bb49-626ba9b22b26",
+      "id": "4adb5fb1-3890-4d68-9981-a9487fdab5c5",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "b6479800-b1ed-4f05-93eb-c196d438b62c",
+      "id": "af027031-45cb-42bd-819b-1025742dedfc",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "efebd70f-b266-4529-af43-3c122bf7e456",
+      "id": "33536185-dd5d-4f5e-9380-fcc4553674b0",
       "name": "Done",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -123,7 +123,7 @@
         "assignments": {
           "assignments": [
             {
-              "id": "6e4c63bf-b2e5-4805-b726-3ba9c082407a",
+              "id": "fc9c5f5d-f101-4660-bad5-e2f79ecb034b",
               "name": "workflow",
               "value": "REVIEW",
               "type": "string"
@@ -132,6 +132,22 @@
         },
         "includeOtherFields": true,
         "options": {}
+      }
+    },
+    {
+      "id": "432bea0c-6da7-4f81-ba70-e2bdd642a33a",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## Advisory review\nRead-only: reports findings, never edits code. Follow up with `/cc10x BUILD: fix …`.",
+        "width": 460,
+        "height": 400,
+        "color": 5
       }
     }
   ],

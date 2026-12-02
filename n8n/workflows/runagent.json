@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "1a86176e-05c9-4de0-bcf1-60ee4ed89910",
+      "id": "3d7e0784-d24b-4166-bd94-db7ff3e20281",
       "name": "Input",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -38,8 +38,8 @@
       }
     },
     {
-      "id": "94d23229-8137-4fc6-8e6c-05da984c2dea",
-      "name": "Copilot CLI",
+      "id": "187cabf8-63dc-4089-b2d6-3dc678e6d90d",
+      "name": "Prepare Prompt",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
@@ -47,20 +47,97 @@
         0
       ],
       "parameters": {
-        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" {{ JSON.stringify($json).base64Encode() }}"
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" prepare {{ JSON.stringify($json).base64Encode() }}"
       }
     },
     {
-      "id": "16bf11a5-803a-4fdc-bb95-d1d441799e76",
-      "name": "Result",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "2065d493-d57a-49c3-ab5e-129d234284b2",
+      "name": "Call Copilot",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
       "position": [
         480,
         0
       ],
       "parameters": {
-        "jsCode": "return [{ json: JSON.parse($json.stdout) }];"
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" call {{ $json.stdout.base64Encode() }}"
+      }
+    },
+    {
+      "id": "b0953b5a-2915-4af9-a856-9ad15c07a766",
+      "name": "Check Verdict",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Turns the agent's report into the verdict the workflow gates on ({{ $json.ok }}).\n// Every cc10x agent starts its report with: CONTRACT {\"s\":\"<STATUS>\",\"b\":<blocking>,\"cr\":<critical count>}\n\n// Statuses that let the flow continue. Add your own agents' pass statuses here.\nconst PASS = ['PASS', 'APPROVE', 'CLEAN', 'FIXED', 'COMPLETE', 'PLAN_CREATED', 'DECISION_RFC_CREATED',\n  'TRIAGED', 'CANDIDATES_FOUND', 'NO_CANDIDATES', 'SKIPPED'];\n\nconst prep = JSON.parse($('Prepare Prompt').first().json.stdout);\nconst run = JSON.parse($input.first().json.stdout);\nconst text = run.output || run.error || '';\n\nconst m = text.match(/^\\s*CONTRACT\\s+(\\{.*\\})\\s*$/m);\nlet c = {};\nif (m) { try { c = JSON.parse(m[1]); } catch (e) { /* fall back to the YAML STATUS: line */ } }\nconst failed = !!run.error || run.exitCode !== 0;\nconst status = failed ? 'ERROR' : String(c.s || (text.match(/^STATUS:\\s*([A-Z_]+)/m) || [])[1] || 'NO_CONTRACT').toUpperCase();\nconst blocking = failed || c.b === true;\n\nreturn [{ json: {\n  agent: prep.agent, readOnly: !!prep.readOnly, status, blocking, criticalCount: Number(c.cr) || 0,\n  ok: !blocking && PASS.includes(status),   // no contract, an unknown status or a crash all stop the flow\n  runDir: prep.runDir, promptFile: prep.promptFile, outputFile: run.outputFile || prep.outputFile, output: text,\n} }];"
+      }
+    },
+    {
+      "id": "4b5fc697-6d00-4c82-9c4f-9b8cd2dbc464",
+      "name": "Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -220
+      ],
+      "parameters": {
+        "content": "**Input** - which agent, the task, the repo, earlier reports to read (`contextFiles`) and dispatch notes (`extra`).",
+        "width": 220,
+        "height": 180,
+        "color": 7
+      }
+    },
+    {
+      "id": "9b45d4d0-abe3-4d38-b274-8e6ae61a0113",
+      "name": "Note 6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        -220
+      ],
+      "parameters": {
+        "content": "**Prepare Prompt** - finds the agent file (`n8n/agents/` overrides the upstream `plugins/cc10x/agents/`), decides read-only from its `tools:`, and writes `NN-agent.prompt.md` = preamble + task + context files + notes.",
+        "width": 220,
+        "height": 180,
+        "color": 7
+      }
+    },
+    {
+      "id": "8f61f65a-6464-46c8-a169-68ca660def9a",
+      "name": "Note 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        -220
+      ],
+      "parameters": {
+        "content": "**Call Copilot** - runs `copilot -p <prompt>` in the repo (write tools denied for read-only agents) and saves the report as `NN-agent.md`.",
+        "width": 220,
+        "height": 180,
+        "color": 7
+      }
+    },
+    {
+      "id": "866a301a-3380-41ea-aacc-4cb4497926f8",
+      "name": "Note 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -220
+      ],
+      "parameters": {
+        "content": "**Check Verdict** - reads the CONTRACT line and sets `ok`. Edit the PASS list here to change what counts as a pass.",
+        "width": 220,
+        "height": 180,
+        "color": 7
       }
     }
   ],
@@ -69,18 +146,29 @@
       "main": [
         [
           {
-            "node": "Copilot CLI",
+            "node": "Prepare Prompt",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Copilot CLI": {
+    "Prepare Prompt": {
       "main": [
         [
           {
-            "node": "Result",
+            "node": "Call Copilot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Copilot": {
+      "main": [
+        [
+          {
+            "node": "Check Verdict",
             "type": "main",
             "index": 0
           }

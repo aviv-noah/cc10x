@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "ddf7c8b9-0faa-4632-add2-8482f2458746",
+      "id": "39129d9b-5aba-47a7-9847-3cd9cf002e2c",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "0d6f650f-e90f-45af-a2e4-54982d7655f8",
+      "id": "7738820d-f080-4a8f-89d0-fec8083072d3",
       "name": "Investigator",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "e036202c-8de1-4ff6-b3ea-539e07227ea2",
+      "id": "fc1e235a-bfa9-42d5-b9e8-b3171dc7e23c",
       "name": "Fixed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -129,7 +129,7 @@
           },
           "conditions": [
             {
-              "id": "ebe3f9ee-589f-409d-b3b2-017e35f9beaf",
+              "id": "6e10bcfc-b742-43ed-98d3-9e5d3e280fb5",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -146,7 +146,7 @@
       }
     },
     {
-      "id": "7e248891-1e4c-4440-bf68-cfeab4a22007",
+      "id": "0d6afe22-8db6-4c9b-858d-8ce58069f9ae",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -240,7 +240,7 @@
       }
     },
     {
-      "id": "bf14882a-8e50-4e3e-acc0-cd6baa45b88c",
+      "id": "fad6dc6b-26f3-47a9-97b4-2e929b6f3d1f",
       "name": "Fix approved?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -258,7 +258,7 @@
           },
           "conditions": [
             {
-              "id": "598a2424-fc86-4669-8bd8-21c075cb4c88",
+              "id": "182a4354-25c5-403c-93a7-0bfcecdff3e7",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "5279d1f2-3383-4fb2-9ff9-4d9e1792acbf",
+      "id": "48c76a9d-5530-4909-9e7a-2477ed5c77b0",
       "name": "Verifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -369,7 +369,7 @@
       }
     },
     {
-      "id": "deaddcde-4958-423b-b9a5-2047d6544088",
+      "id": "22e647f2-4e58-48fd-b880-5d9bec4e403a",
       "name": "Verified?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -387,7 +387,7 @@
           },
           "conditions": [
             {
-              "id": "9b441e41-b7ce-487f-8836-b3aa69a490f4",
+              "id": "61c46362-adb5-4d77-859a-5a763f672bcd",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -404,7 +404,7 @@
       }
     },
     {
-      "id": "073f669f-5bef-4a6a-b26e-a760182a1a5f",
+      "id": "5fe85813-358b-4132-9046-6e2ff69bd342",
       "name": "Done",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -416,7 +416,7 @@
         "assignments": {
           "assignments": [
             {
-              "id": "20a65e42-de04-411c-bd42-e2862db97147",
+              "id": "38e9d2e3-ad15-43f8-b003-c3d5000d746a",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
@@ -428,7 +428,7 @@
       }
     },
     {
-      "id": "70eacc00-5b8d-412f-b2dd-2eb781479372",
+      "id": "35b01aba-5362-473d-95d8-7366ec6072ca",
       "name": "Retries left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -446,7 +446,7 @@
           },
           "conditions": [
             {
-              "id": "ae796797-f7bd-4516-90f7-9e0a23435384",
+              "id": "d3157b71-5c06-4334-974c-b8de83c966fc",
               "leftValue": "={{ $runIndex < 2 }}",
               "rightValue": "",
               "operator": {
@@ -463,7 +463,7 @@
       }
     },
     {
-      "id": "646195a5-2ea4-4279-ba0f-b4e0cbaec918",
+      "id": "4a207145-4157-4571-be78-6fa95c897919",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -475,13 +475,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "d229fb64-626b-4301-9854-165bdfaaa2c2",
+              "id": "92b3ef51-2e87-49e1-9f91-e8bc1bf90502",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
             },
             {
-              "id": "051232ef-d474-4e78-be37-1dd5553401a1",
+              "id": "408e762b-ac51-4323-a964-a22ceae02ab9",
               "name": "ok",
               "value": false,
               "type": "boolean"
@@ -490,6 +490,70 @@
         },
         "includeOtherFields": true,
         "options": {}
+      }
+    },
+    {
+      "id": "604124aa-99f2-4ebf-a126-af94ebdaebd8",
+      "name": "Note 11",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## 1 · Investigate & fix\nRoot cause first, then the fix and a regression test.",
+        "width": 460,
+        "height": 400,
+        "color": 4
+      }
+    },
+    {
+      "id": "5eb9b639-1d31-4b99-9882-a13eb43f2d83",
+      "name": "Note 12",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -240
+      ],
+      "parameters": {
+        "content": "## 2 · Review\nIs the fix correct and minimal?",
+        "width": 460,
+        "height": 400,
+        "color": 5
+      }
+    },
+    {
+      "id": "34474865-d80b-4c1b-8e4b-abd42c9d0d2d",
+      "name": "Note 13",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -240
+      ],
+      "parameters": {
+        "content": "## 3 · Verify\nProves the bug is gone end to end.",
+        "width": 700,
+        "height": 400,
+        "color": 6
+      }
+    },
+    {
+      "id": "bc39d41e-d0b0-49ab-9dc2-dceb9f0c0abb",
+      "name": "Note 14",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        200
+      ],
+      "parameters": {
+        "content": "## Retry loop\nRejected fix → back to the investigator with the findings. Max 2 retries.",
+        "width": 220,
+        "height": 260,
+        "color": 3
       }
     }
   ],

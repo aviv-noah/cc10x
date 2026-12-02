@@ -4,7 +4,7 @@
   "active": true,
   "nodes": [
     {
-      "id": "8bb0d7b8-8a91-42bd-bab8-7ccff6d7c896",
+      "id": "eafd0b3e-8989-4ee7-91e1-e7dc33aeb3f3",
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -18,10 +18,10 @@
         "responseMode": "lastNode",
         "options": {}
       },
-      "webhookId": "6fcf2c21-443a-4530-9e4a-bdfd54fbb701"
+      "webhookId": "952a5557-aa75-4e94-aff2-a3a04c94610d"
     },
     {
-      "id": "1a9d653f-b415-48ed-a495-685f05bfba9e",
+      "id": "7fd9cd21-0fe1-4b7f-b0f4-0059e608016f",
       "name": "Normalize",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -33,25 +33,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "14323810-792e-48c1-957f-fafb15836fcb",
+              "id": "35dc582d-e976-49fc-b5d5-9ecb4ce8d6ea",
               "name": "request",
               "value": "={{ ($json.body.request || '').replace(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):\\s*/i, '') }}",
               "type": "string"
             },
             {
-              "id": "dada31fc-a9de-4ef6-919c-fd4904ba5141",
+              "id": "e0ad948d-ff7d-44ba-a771-55fa5b9adcab",
               "name": "workflow",
               "value": "={{ ((($json.body.request || '').match(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):/i) || [])[1] || $json.body.workflow || '').toUpperCase() }}",
               "type": "string"
             },
             {
-              "id": "c7a7f564-edc3-4f63-ad2f-f1f3ba3189d5",
+              "id": "c9b9bc00-fc3a-40a7-92f6-7498d9c3187d",
               "name": "workspace",
               "value": "={{ $json.body.workspace }}",
               "type": "string"
             },
             {
-              "id": "cb0148db-e684-400f-96b9-d3ba046b5863",
+              "id": "bc324c3e-0a42-4f4d-afda-dd19c415789a",
               "name": "runId",
               "value": "={{ $now.toFormat('yyyyMMdd-HHmmss') }}-{{ $execution.id }}",
               "type": "string"
@@ -63,7 +63,7 @@
       }
     },
     {
-      "id": "a6ec335e-a33a-4a8d-a1a0-dc6deb9595ef",
+      "id": "2154f437-e73e-4324-b7e0-02053d3ad9c7",
       "name": "Workflow given?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -81,7 +81,7 @@
           },
           "conditions": [
             {
-              "id": "49d4f030-f080-45b0-8915-5c1a58e6f51f",
+              "id": "454d8a88-fe87-4135-850e-af0e99f3f4af",
               "leftValue": "={{ !!$json.workflow }}",
               "rightValue": "",
               "operator": {
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "0b169682-dc5c-41f6-b58b-e8ae929bb623",
+      "id": "b4e6fd57-fe82-46d2-866f-a59209850b91",
       "name": "Router",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -192,7 +192,7 @@
       }
     },
     {
-      "id": "e624272a-07ec-4374-94f3-fa52f412c0ec",
+      "id": "0e7a1312-6511-4e59-8f90-2ffbbdb4c7a4",
       "name": "Context",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -204,25 +204,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "5a0ee05b-a9d9-47ce-b651-36dd1f7afab9",
+              "id": "1d8d380d-f185-4d56-8801-c221e87f0fbf",
               "name": "request",
               "value": "={{ $('Normalize').first().json.request }}",
               "type": "string"
             },
             {
-              "id": "fb9f705e-03f3-4c74-aaa3-8aea2dc4a9d2",
+              "id": "a9adbbd4-1265-4933-9240-df2b195908b6",
               "name": "workspace",
               "value": "={{ $('Normalize').first().json.workspace }}",
               "type": "string"
             },
             {
-              "id": "57c401a3-ecb7-4045-bc95-ca6ab17a7182",
+              "id": "ae9ccfd7-c9ef-4197-a6e9-0689cf01d8fe",
               "name": "runId",
               "value": "={{ $('Normalize').first().json.runId }}",
               "type": "string"
             },
             {
-              "id": "68e585cd-9bdf-4c4c-a01d-6cf1ec3f7297",
+              "id": "96d96257-122f-46ac-8144-6da592951def",
               "name": "workflow",
               "value": "={{ $('Normalize').first().json.workflow || $json.status }}",
               "type": "string"
@@ -234,7 +234,7 @@
       }
     },
     {
-      "id": "aa55f72c-bd30-449c-acd2-90258a13762f",
+      "id": "714dd53c-3e3e-4c8b-8a1d-ef26f6f0c1ad",
       "name": "Pick Workflow",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -249,7 +249,55 @@
       }
     },
     {
-      "id": "e816a40d-e172-4d96-9aa3-7718630ae573",
+      "id": "c20d4419-06ad-4466-86b1-9ac84057b6c7",
+      "name": "Note 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -240
+      ],
+      "parameters": {
+        "content": "## 1 · Receive\nThe `/cc10x` request, its repo, a runId and an optional `WORKFLOW:` prefix.",
+        "width": 460,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "0f4fb55f-e6c5-4e0e-aa9d-f4a3d9b9381c",
+      "name": "Note 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -240
+      ],
+      "parameters": {
+        "content": "## 2 · Route\nPrefix given → skip the Router. Otherwise the Router agent picks the workflow.",
+        "width": 460,
+        "height": 520,
+        "color": 5
+      }
+    },
+    {
+      "id": "421c1707-e5a0-442d-ad4b-47b8b5d3e9ae",
+      "name": "Note 9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -620
+      ],
+      "parameters": {
+        "content": "## 3 · Dispatch\nContext = the 4 fields every workflow reads. Unknown workflow → ORIENT (read-only).",
+        "width": 700,
+        "height": 1180,
+        "color": 4
+      }
+    },
+    {
+      "id": "b5efd6d3-e330-493b-b7db-1767dc721f24",
       "name": "ORIENT",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -267,7 +315,7 @@
       }
     },
     {
-      "id": "9fcdc580-dc46-4254-95ce-4e19d1ae6054",
+      "id": "af80a835-81bf-44d2-93f3-0d6241083821",
       "name": "BUILD",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -285,7 +333,7 @@
       }
     },
     {
-      "id": "e8b47c56-57f9-4d88-b8c4-839f7a25d695",
+      "id": "0228a584-1ea8-4355-9d03-ef79227927df",
       "name": "DEBUG",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -303,7 +351,7 @@
       }
     },
     {
-      "id": "1ddb271a-af27-4251-8445-316e4748e8de",
+      "id": "d977e013-7d09-4aff-81d2-bdb6f414c007",
       "name": "REVIEW",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -321,7 +369,7 @@
       }
     },
     {
-      "id": "a4489f07-b7a6-436c-994a-dfbfa33d70d7",
+      "id": "6464fede-3dab-480c-9a45-b67763bba8c6",
       "name": "PLAN",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -339,7 +387,7 @@
       }
     },
     {
-      "id": "a1cdf089-550c-4333-b9cc-1d65f41cd87a",
+      "id": "88ace7e4-e0f5-48fb-acde-6e11c8358e62",
       "name": "QA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -357,7 +405,7 @@
       }
     },
     {
-      "id": "0c36ff8b-cca9-428c-9698-77ee30a2a27f",
+      "id": "f3648f56-7b18-49b3-802d-a3b50ae23914",
       "name": "TRIAGE",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,

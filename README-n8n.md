@@ -40,29 +40,30 @@ Without VS Code: `node n8n\trigger.mjs --workspace C:\path\to\repo "your request
 
 ```
 /cc10x  ->  trigger.mjs  ->  POST /webhook/cc10x
-  cc10x · Entry      Normalize -> (Router agent) -> Pick Workflow (switch)
-  cc10x · BUILD ...  chains of agent nodes and IF gates
-  cc10x · Run Agent  Copilot CLI node -> run-agent.mjs -> copilot -p
+  cc10x - Entry      Receive (Webhook, Normalize) -> Route (Router agent, skipped by a prefix) -> Dispatch (Pick Workflow)
+  cc10x - BUILD ...  stages of agent nodes and IF gates, each stage labelled with a sticky note
+  cc10x - Run Agent  Input -> Prepare Prompt -> Call Copilot -> Check Verdict
 ```
 
 | File | Role |
 | --- | --- |
 | `n8n/workflows/*.json` | The flows (one per cc10x workflow, plus Entry and Run Agent) |
-| `n8n/run-agent.mjs` | The only place Copilot CLI is called. Builds the prompt, saves the report, parses the `CONTRACT {...}` line |
+| `n8n/run-agent.mjs` | File work for Run Agent: `prepare` (find agent, write the prompt) and `call` (run `copilot -p`, save the report) |
 | `n8n/preamble.md` | Text prepended to every agent prompt: maps Claude tool names to Copilot ones. Put rules for every agent here |
 | `plugins/cc10x/agents/*.md` | The upstream agent prompts (unchanged) |
 | `n8n/agents/*.md` | n8n-only agents (`router`, `orient`) plus your own. A file here overrides an upstream agent with the same name |
 | `plugins/cc10x/skills/**` | Skills that agents read on demand |
 
-**Agent node.** Every step is an *Execute Workflow* node calling **cc10x · Run Agent** with these fields:
+**Agent node.** Every step is an *Execute Workflow* node calling **cc10x - Run Agent** with these fields:
 `agent` (file name in `agents/`), `task`, `workspace`, `runId`, `contextFiles` (one path per line: earlier reports
 the agent should read), and `extra` (dispatch notes). An agent is read-only when its `tools:` frontmatter
 has no `Edit`/`Write`; Copilot then runs with `--deny-tool write`.
+Each call leaves `NN-agent.prompt.md` (exactly what the agent was told) and `NN-agent.md` (its report) in the run folder.
 
-**Gates.** Run Agent returns `{agent, status, ok, blocking, outputFile, output, runDir}`.
-`ok` is true when the contract is not blocking and the status is a pass (`PASS`, `APPROVE`, `CLEAN`, `FIXED`,
-`COMPLETE`, `PLAN_CREATED`, `TRIAGED`, ...). IF nodes gate on `{{ $json.ok }}`.
-If an agent returns no contract, `ok` is false and the flow stops.
+**Gates.** Run Agent's **Check Verdict** Code node returns `{agent, status, ok, blocking, outputFile, output, runDir}`.
+`ok` is true when the contract is not blocking and the status is in its `PASS` list (`PASS`, `APPROVE`, `CLEAN`, `FIXED`,
+`COMPLETE`, `PLAN_CREATED`, `TRIAGED`, ...). Edit that list in the node to add your own agents' statuses.
+IF nodes gate on `{{ $json.ok }}`. No contract, an unknown status or a CLI crash gives `ok: false` and the flow stops.
 Retry loops (`Retries left?` / `Re-plan left?`) are capped by `$runIndex`. Change the number in the node to tune them.
 
 ## Customising (Intel)
@@ -95,4 +96,5 @@ Do not change `N8N_LISTEN_ADDRESS` or expose port 5678.
 
 ## Tests
 
-`node n8n/run-agent.test.mjs` checks contract parsing and read-only detection, and does one dry run of an agent.
+`node n8n/run-agent.test.mjs` checks `prepare` and `call` against the fake Copilot, read-only detection, and the
+**Check Verdict** code as stored in `workflows/runagent.json`. Re-run it after editing that node and exporting the flows.

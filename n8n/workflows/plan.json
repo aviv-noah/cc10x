@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "a7bf4cde-6bf9-4096-aeff-fbd95e95b324",
+      "id": "620a5c0d-5630-4f37-a293-4c3349dd8953",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "3dcba8fd-bd9e-47bc-8bfe-a3bd264551b3",
+      "id": "e314ee86-2a40-4050-95c4-3d8ae254ce1e",
       "name": "Planner",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "26e63ba8-fc16-449b-b43d-430c12a982e0",
+      "id": "d1fdbcc7-f4ee-4b5c-999a-5e8d9aec6957",
       "name": "Plan saved?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -129,7 +129,7 @@
           },
           "conditions": [
             {
-              "id": "37bfc435-45bf-432e-9cf7-f3a7c2414ab4",
+              "id": "19a5cca7-ebae-43a3-9e8f-c7a10b7960bc",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -146,7 +146,7 @@
       }
     },
     {
-      "id": "f798e512-a1a1-4faf-a6a0-5135e181f822",
+      "id": "ce7da4ab-8c92-4458-9bbc-131e34d292e5",
       "name": "Gap Review",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -240,7 +240,7 @@
       }
     },
     {
-      "id": "ce75cc3a-ff49-477c-8f22-3ed1eb76bda1",
+      "id": "5a9fc60d-e7a2-4cbc-8e34-e617939511fe",
       "name": "Plan clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -258,7 +258,7 @@
           },
           "conditions": [
             {
-              "id": "a500d8d5-9431-4254-878e-d665bfa3d993",
+              "id": "b6940dcc-9637-4970-87ab-e39f3c28181d",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "afaf5f86-2232-4d9f-93a7-0a06924394bd",
+      "id": "fca9c5a9-e79f-41fd-a688-2c71bf401646",
       "name": "Done",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -287,7 +287,7 @@
         "assignments": {
           "assignments": [
             {
-              "id": "4b472873-0e6a-4f6b-ad88-7c3e320c42fb",
+              "id": "7a8206d3-6fba-45b4-a9f7-3a40ed899941",
               "name": "workflow",
               "value": "PLAN",
               "type": "string"
@@ -299,7 +299,7 @@
       }
     },
     {
-      "id": "19bf8598-509f-4c5d-9769-f5b1435b168a",
+      "id": "9b6507d7-59e3-41ce-b780-523916a3cb7e",
       "name": "Re-plan left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -317,7 +317,7 @@
           },
           "conditions": [
             {
-              "id": "c20577fe-d5e8-4fc3-a405-656d171a5d56",
+              "id": "539c0c37-310d-4286-931a-bd35754c4182",
               "leftValue": "={{ $runIndex < 1 }}",
               "rightValue": "",
               "operator": {
@@ -334,7 +334,7 @@
       }
     },
     {
-      "id": "21783967-2f1e-4274-b045-aab86b5df682",
+      "id": "0926e926-f93a-4331-ae42-50b6fa59d01f",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -346,13 +346,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "76e04ad9-d573-4980-a443-7f120e9b5dd8",
+              "id": "cf961696-7023-44ac-bf49-f8e4ea58c519",
               "name": "workflow",
               "value": "PLAN",
               "type": "string"
             },
             {
-              "id": "3cac8f32-bdbb-4e33-8836-0c72d6b0c5f4",
+              "id": "a185d4be-7ec5-43f1-8378-485dbff69907",
               "name": "ok",
               "value": false,
               "type": "boolean"
@@ -361,6 +361,54 @@
         },
         "includeOtherFields": true,
         "options": {}
+      }
+    },
+    {
+      "id": "cb9dda2b-ff6e-47c4-b456-e70a36ee6830",
+      "name": "Note 9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## 1 · Plan\nPlanner saves a plan file, or asks questions (NEEDS_CLARIFICATION).",
+        "width": 460,
+        "height": 400,
+        "color": 4
+      }
+    },
+    {
+      "id": "1ba4f9fd-bc8b-4b68-9ca5-18e32f361359",
+      "name": "Note 10",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -240
+      ],
+      "parameters": {
+        "content": "## 2 · Fresh review\nAn independent reviewer checks the plan against the request.",
+        "width": 700,
+        "height": 400,
+        "color": 5
+      }
+    },
+    {
+      "id": "02d833d4-95b1-4e30-b2f0-30b542574f5b",
+      "name": "Note 11",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        200
+      ],
+      "parameters": {
+        "content": "## Re-plan (once)\nFindings go back to the planner one time, then a second review.",
+        "width": 220,
+        "height": 260,
+        "color": 3
       }
     }
   ],

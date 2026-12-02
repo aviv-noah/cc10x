@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "eeae7fef-f19f-4c43-af55-2510296893a2",
+      "id": "23b61870-182f-4577-924c-42e45168abd4",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "9c404efe-f472-4c6a-91fb-af6fceeff7c3",
+      "id": "43438c63-b4a9-4e10-90ef-7c8988e58ace",
       "name": "Orient",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "3181e1dc-2670-4506-a56d-ed36e6dfd0e7",
+      "id": "9be203fe-a617-4381-aec6-c51624bfef20",
       "name": "Done",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -123,7 +123,7 @@
         "assignments": {
           "assignments": [
             {
-              "id": "de4c55bb-24f3-4fac-993f-d322b54c6c8f",
+              "id": "12b8a071-af55-4604-bc52-3dfbc18ef9e7",
               "name": "workflow",
               "value": "ORIENT",
               "type": "string"
@@ -132,6 +132,22 @@
         },
         "includeOtherFields": true,
         "options": {}
+      }
+    },
+    {
+      "id": "4e046e88-be6c-4034-b81c-ed78561ef40e",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## Orient\nRead-only: maps and explains the code. Never edits.",
+        "width": 460,
+        "height": 400,
+        "color": 5
       }
     }
   ],

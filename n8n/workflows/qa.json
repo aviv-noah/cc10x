@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "c244fb92-5386-451a-b554-39d1cd641aef",
+      "id": "1a7880e4-5659-49e6-a071-c81dce24c799",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "3713f0fa-418f-41ea-8c7d-4f2483750e29",
+      "id": "129c5132-7535-4b72-8e55-bb809b742c12",
       "name": "Researcher",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "4a5c61bb-f526-4d53-a2aa-27899ca5f31c",
+      "id": "37cb6e80-5a36-454e-a068-9c40f7ed2be8",
       "name": "Researcher ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -129,7 +129,7 @@
           },
           "conditions": [
             {
-              "id": "d0d428e2-2764-4050-aa7c-9afbba0c3cbd",
+              "id": "87cbf2c8-6ac9-422c-8e23-3ec0602f7d89",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -146,7 +146,23 @@
       }
     },
     {
-      "id": "5a7c3f9f-1dc2-4851-8335-60275ed91da6",
+      "id": "79dd5ef7-2b1f-41f5-ba02-94a69ed7ba3b",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## 1 · Research\nWhat does the feature do? Read-only scan of the code.",
+        "width": 460,
+        "height": 400,
+        "color": 4
+      }
+    },
+    {
+      "id": "51772a2f-3abe-4690-91f6-2d85898e8a02",
       "name": "QA Plan",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -240,7 +256,7 @@
       }
     },
     {
-      "id": "a5e9a84a-d904-45bd-aec8-0c6fdf2b872a",
+      "id": "4a53994f-602e-4cb4-b654-1deb745a50ba",
       "name": "QA Plan ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -258,7 +274,7 @@
           },
           "conditions": [
             {
-              "id": "66eeb76b-5192-4e85-bb49-00becc257bca",
+              "id": "d215f29c-93f4-4981-a383-cf7cd5e9bc7b",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -275,7 +291,23 @@
       }
     },
     {
-      "id": "d577a050-b3cb-4fe3-b32a-95a603d313ed",
+      "id": "6f88ab8f-b085-4e3c-b05d-73e97dd241ba",
+      "name": "Note 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -240
+      ],
+      "parameters": {
+        "content": "## 2 · Test plan\nScenarios + test environment plan.",
+        "width": 460,
+        "height": 400,
+        "color": 5
+      }
+    },
+    {
+      "id": "7e47258a-c426-430a-9efc-bff706583c7f",
       "name": "Plan Review",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -369,7 +401,7 @@
       }
     },
     {
-      "id": "f53c9146-fe7a-4c31-9b4b-9afed9f96d16",
+      "id": "8ff01c4a-3b66-4f50-83ff-cf29b0dff1b2",
       "name": "Plan Review ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -387,7 +419,7 @@
           },
           "conditions": [
             {
-              "id": "4974d10d-30c0-40e6-9145-e63293376f83",
+              "id": "7ee568c5-5fd6-472e-a6d9-00363a78284c",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -404,7 +436,23 @@
       }
     },
     {
-      "id": "d2866471-0698-45cf-beef-dfe58208c1ae",
+      "id": "dc9f5860-f915-4b94-8024-bfbde7cbbf2f",
+      "name": "Note 10",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -240
+      ],
+      "parameters": {
+        "content": "## 3 · Plan review\nFresh check for coverage gaps.",
+        "width": 460,
+        "height": 400,
+        "color": 6
+      }
+    },
+    {
+      "id": "288e97b3-5284-424b-8713-b4a7da5e8036",
       "name": "Preflight",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -498,7 +546,7 @@
       }
     },
     {
-      "id": "74390978-1bde-4844-a389-cf77a6a2ec2c",
+      "id": "d1154daa-7ebd-4a10-b382-fc91fd649c25",
       "name": "Preflight ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -516,7 +564,7 @@
           },
           "conditions": [
             {
-              "id": "1b76e50f-0f5f-4ced-9529-a1436fbca623",
+              "id": "9c04f6b0-d9e8-4d04-bd58-f33d5529b263",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -533,7 +581,23 @@
       }
     },
     {
-      "id": "761b6ac7-ff3c-42d1-b3fe-9e4200db8294",
+      "id": "710f34fd-04cc-4865-be2f-bcdd3d8bf72a",
+      "name": "Note 13",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1620,
+        -240
+      ],
+      "parameters": {
+        "content": "## 4 · Preflight\nMeasures the environment; boots nothing.",
+        "width": 460,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "95f6ca66-c267-4890-ac3a-a60454dc655a",
       "name": "Harness",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -627,7 +691,7 @@
       }
     },
     {
-      "id": "1be6c17b-5dd9-49d2-8a51-eb1f64bd01c2",
+      "id": "96ba0788-d390-4e33-ae64-92a5b1c5b62c",
       "name": "Harness ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -645,7 +709,7 @@
           },
           "conditions": [
             {
-              "id": "8c14ef74-739f-42d1-9c00-17b91b4f969a",
+              "id": "e19b5e48-fd1d-4030-967d-61e99609e5dd",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -662,7 +726,23 @@
       }
     },
     {
-      "id": "aa2e074b-a279-4c58-a728-8def2fbe1df9",
+      "id": "65f63687-2195-4b8c-9266-0e5a493d8bc6",
+      "name": "Note 16",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        -240
+      ],
+      "parameters": {
+        "content": "## 5 · Build harness\nBuilds the test harness (never product code).",
+        "width": 460,
+        "height": 400,
+        "color": 4
+      }
+    },
+    {
+      "id": "beb0487c-1da3-423c-9c4a-0fce8683b73c",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -756,7 +836,7 @@
       }
     },
     {
-      "id": "2b9ac00a-fb31-4db4-8142-df74137a333d",
+      "id": "23a5c9d9-c448-41a6-98a4-fe015275d365",
       "name": "Hunter",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -850,7 +930,7 @@
       }
     },
     {
-      "id": "4fdab012-e545-4823-a835-e848ef25b652",
+      "id": "97e1713d-c1f4-4fc7-96b7-9391f81c37ba",
       "name": "Merge Review",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -863,7 +943,7 @@
       }
     },
     {
-      "id": "9eeba0e4-d646-45a0-b5bd-b5e7a8a02336",
+      "id": "87176e00-7c36-4211-a03d-13be52f30924",
       "name": "Harness clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -881,7 +961,7 @@
           },
           "conditions": [
             {
-              "id": "fd21627d-5ea1-46f0-a972-473e4670f153",
+              "id": "bc9c76b5-4143-49b3-aa40-648ade1e3797",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -898,7 +978,7 @@
       }
     },
     {
-      "id": "4a7ac278-2481-4a13-b3f5-0254edbae354",
+      "id": "97625e31-19e6-4261-87db-68cda26974fd",
       "name": "Executor",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -992,7 +1072,7 @@
       }
     },
     {
-      "id": "bf143b65-3eda-4c5e-b2e1-1c2523ce922d",
+      "id": "908b379e-c427-4cc0-ac80-7015a6b95910",
       "name": "Done",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -1004,7 +1084,7 @@
         "assignments": {
           "assignments": [
             {
-              "id": "0154e041-1066-41a5-9016-efdd5e871540",
+              "id": "52c792e5-1432-463d-b773-a39625dca70f",
               "name": "workflow",
               "value": "QA",
               "type": "string"
@@ -1016,7 +1096,7 @@
       }
     },
     {
-      "id": "a2793492-c5f2-41ec-9396-ae365ac844c1",
+      "id": "b313a789-c3a2-4080-91a6-d536bf258bfc",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -1028,13 +1108,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "4bb8c2ae-19ff-4e6d-9ef9-0d11d20a199f",
+              "id": "df168a2c-1f9a-4888-965c-c5df9bf981d5",
               "name": "workflow",
               "value": "QA",
               "type": "string"
             },
             {
-              "id": "0e42d512-cabd-4562-9ba0-90546ee42a6c",
+              "id": "dbc216ba-3919-4ce0-a2d8-dd0fbf43cb1f",
               "name": "ok",
               "value": false,
               "type": "boolean"
@@ -1043,6 +1123,38 @@
         },
         "includeOtherFields": true,
         "options": {}
+      }
+    },
+    {
+      "id": "624a73a9-5ed7-4d86-b5dc-632e4319abef",
+      "name": "Note 24",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2580,
+        -240
+      ],
+      "parameters": {
+        "content": "## 6 · Review harness\nReviewer + Hunter judge the harness like production code.",
+        "width": 940,
+        "height": 400,
+        "color": 5
+      }
+    },
+    {
+      "id": "a0238e04-46b6-427d-943c-71e98a00f39a",
+      "name": "Note 25",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3540,
+        -240
+      ],
+      "parameters": {
+        "content": "## 7 · Execute\nRuns the scenarios and reports bugs. Fix them with `/cc10x DEBUG: …`.",
+        "width": 460,
+        "height": 400,
+        "color": 6
       }
     }
   ],
