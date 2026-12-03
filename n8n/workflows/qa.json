@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "1a7880e4-5659-49e6-a071-c81dce24c799",
+      "id": "865462e6-fc6a-4167-bc6d-689142b86796",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,12 +17,25 @@
       }
     },
     {
-      "id": "129c5132-7535-4b72-8e55-bb809b742c12",
+      "id": "751be168-0b1b-4c81-a89c-09de11f3419d",
+      "name": "Gather Context",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" context {{ JSON.stringify($('Start').first().json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "4c3d1b4b-ad01-42b6-a4c2-6385b3da110f",
       "name": "Researcher",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        240,
+        480,
         0
       ],
       "parameters": {
@@ -38,7 +51,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ''].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-research` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/. Scan the code surface."
           },
           "matchingColumns": [],
@@ -111,12 +124,12 @@
       }
     },
     {
-      "id": "37cb6e80-5a36-454e-a068-9c40f7ed2be8",
+      "id": "186150a2-4516-4b71-86e1-ca5233b72ed9",
       "name": "Researcher ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        480,
+        720,
         0
       ],
       "parameters": {
@@ -129,7 +142,7 @@
           },
           "conditions": [
             {
-              "id": "87cbf2c8-6ac9-422c-8e23-3ec0602f7d89",
+              "id": "acadb47c-285a-4e9b-a9e8-f1634d165cf3",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -146,12 +159,12 @@
       }
     },
     {
-      "id": "79dd5ef7-2b1f-41f5-ba02-94a69ed7ba3b",
-      "name": "Note 4",
+      "id": "f6a21d20-1bc5-47a3-a348-a7654ce35ce6",
+      "name": "Note 5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        180,
+        420,
         -240
       ],
       "parameters": {
@@ -162,12 +175,12 @@
       }
     },
     {
-      "id": "51772a2f-3abe-4690-91f6-2d85898e8a02",
+      "id": "47432bb7-4412-4387-85c2-265c3c0a7d11",
       "name": "QA Plan",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        720,
+        960,
         0
       ],
       "parameters": {
@@ -183,7 +196,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-plan` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/. Use the researcher report as the feature map."
           },
           "matchingColumns": [],
@@ -256,12 +269,12 @@
       }
     },
     {
-      "id": "4a53994f-602e-4cb4-b654-1deb745a50ba",
+      "id": "27738978-6d7c-494e-a2e5-80299f900382",
       "name": "QA Plan ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
+        1200,
         0
       ],
       "parameters": {
@@ -274,7 +287,7 @@
           },
           "conditions": [
             {
-              "id": "d215f29c-93f4-4981-a383-cf7cd5e9bc7b",
+              "id": "9f2531fb-5c69-4b7c-9dab-157ffd807347",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -291,12 +304,12 @@
       }
     },
     {
-      "id": "6f88ab8f-b085-4e3c-b05d-73e97dd241ba",
-      "name": "Note 7",
+      "id": "2544a096-9b27-4377-874e-a807d34d02bf",
+      "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        660,
+        900,
         -240
       ],
       "parameters": {
@@ -307,12 +320,12 @@
       }
     },
     {
-      "id": "7e47258a-c426-430a-9efc-bff706583c7f",
+      "id": "e0b3f5ef-7aa3-4120-9158-4c0d5359c8ae",
       "name": "Plan Review",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1200,
+        1440,
         0
       ],
       "parameters": {
@@ -328,7 +341,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-plan-review` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -401,12 +414,12 @@
       }
     },
     {
-      "id": "8ff01c4a-3b66-4f50-83ff-cf29b0dff1b2",
+      "id": "7ea14b99-9267-4d93-9d4e-1e4cd8a8e653",
       "name": "Plan Review ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "parameters": {
@@ -419,7 +432,7 @@
           },
           "conditions": [
             {
-              "id": "7ee568c5-5fd6-472e-a6d9-00363a78284c",
+              "id": "6ecfee11-9a36-4b7f-9504-c3a0779e1a21",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -436,12 +449,12 @@
       }
     },
     {
-      "id": "dc9f5860-f915-4b94-8024-bfbde7cbbf2f",
-      "name": "Note 10",
+      "id": "b4e66517-c2cb-46d2-8a36-33aae213c3a0",
+      "name": "Note 11",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1140,
+        1380,
         -240
       ],
       "parameters": {
@@ -452,12 +465,12 @@
       }
     },
     {
-      "id": "288e97b3-5284-424b-8713-b4a7da5e8036",
+      "id": "92898fb5-2c34-4ed8-bb2a-e0d46552d9d7",
       "name": "Preflight",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1680,
+        1920,
         0
       ],
       "parameters": {
@@ -473,7 +486,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-preflight` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -546,12 +559,12 @@
       }
     },
     {
-      "id": "d1154daa-7ebd-4a10-b382-fc91fd649c25",
+      "id": "2dbd6bc9-d2b7-4b9b-bfd4-8d7121e6d8d3",
       "name": "Preflight ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
+        2160,
         0
       ],
       "parameters": {
@@ -564,7 +577,7 @@
           },
           "conditions": [
             {
-              "id": "9c04f6b0-d9e8-4d04-bd58-f33d5529b263",
+              "id": "132ed7a2-5d36-4689-9e62-b74d1c456fe4",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -581,12 +594,12 @@
       }
     },
     {
-      "id": "710f34fd-04cc-4865-be2f-bcdd3d8bf72a",
-      "name": "Note 13",
+      "id": "10f4157c-ed37-4e40-aa26-8c1094b89654",
+      "name": "Note 14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1620,
+        1860,
         -240
       ],
       "parameters": {
@@ -597,12 +610,12 @@
       }
     },
     {
-      "id": "95f6ca66-c267-4890-ac3a-a60454dc655a",
+      "id": "8a6d91b4-fd44-4c84-aee4-dd2ad859cf66",
       "name": "Harness",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2160,
+        2400,
         0
       ],
       "parameters": {
@@ -618,7 +631,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-build` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -691,12 +704,12 @@
       }
     },
     {
-      "id": "96ba0788-d390-4e33-ae64-92a5b1c5b62c",
+      "id": "44d977b9-7751-4815-992d-3921e4253456",
       "name": "Harness ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2400,
+        2640,
         0
       ],
       "parameters": {
@@ -709,7 +722,7 @@
           },
           "conditions": [
             {
-              "id": "e19b5e48-fd1d-4030-967d-61e99609e5dd",
+              "id": "bde19f50-fb3b-4249-8aba-f6f24f75a5a7",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -726,12 +739,12 @@
       }
     },
     {
-      "id": "65f63687-2195-4b8c-9266-0e5a493d8bc6",
-      "name": "Note 16",
+      "id": "1f03abb0-0624-40d1-ba37-4516116ac798",
+      "name": "Note 17",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2100,
+        2340,
         -240
       ],
       "parameters": {
@@ -742,12 +755,12 @@
       }
     },
     {
-      "id": "beb0487c-1da3-423c-9c4a-0fce8683b73c",
+      "id": "3b1eb20d-68ae-499a-9abd-17656eacc149",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2640,
+        2880,
         0
       ],
       "parameters": {
@@ -763,7 +776,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $('Harness').last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $('Harness').last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-review` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -836,12 +849,12 @@
       }
     },
     {
-      "id": "23a5c9d9-c448-41a6-98a4-fe015275d365",
+      "id": "7cbd590f-1d11-44ad-8b45-7f907e3f112e",
       "name": "Hunter",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2880,
+        3120,
         0
       ],
       "parameters": {
@@ -857,7 +870,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $('Harness').last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $('Harness').last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-hunt` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -930,25 +943,25 @@
       }
     },
     {
-      "id": "97e1713d-c1f4-4fc7-96b7-9391f81c37ba",
+      "id": "392dc4e7-15ae-469c-97e4-fda8958f30f8",
       "name": "Merge Review",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3120,
+        3360,
         0
       ],
       "parameters": {
-        "jsCode": "// Combine the parallel review and hunt verdicts into one gate input (upstream runs them in parallel).\nconst r = $('Reviewer').last().json, h = $('Hunter').last().json;\nreturn [{ json: { ...r, agent: `${r.agent}+${h.agent}`, status: `${r.status}/${h.status}`, ok: r.ok && h.ok,\n  outputFile: `${r.outputFile}\\n${h.outputFile}`, output: `${r.output}\\n\\n---\\n\\n${h.output}` } }];"
+        "jsCode": "// Combine the review and hunt verdicts into one gate input: both must be clean.\nconst r = $('Reviewer').last().json, h = $('Hunter').last().json;\nreturn [{ json: { ...r, agent: `${r.agent}+${h.agent}`, status: `${r.status}/${h.status}`, ok: r.ok && h.ok,\n  outputFile: `${r.outputFile}\\n${h.outputFile}`, output: `${r.output}\\n\\n---\\n\\n${h.output}` } }];"
       }
     },
     {
-      "id": "87176e00-7c36-4211-a03d-13be52f30924",
+      "id": "fa46312e-bbd6-4ac2-bdf3-7c9019a40906",
       "name": "Harness clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3360,
+        3600,
         0
       ],
       "parameters": {
@@ -961,7 +974,7 @@
           },
           "conditions": [
             {
-              "id": "bc9c76b5-4143-49b3-aa40-648ade1e3797",
+              "id": "71976b7b-1603-4f88-9369-d27c83f5f73c",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -978,12 +991,12 @@
       }
     },
     {
-      "id": "97625e31-19e6-4261-87db-68cda26974fd",
+      "id": "23bfc1ea-15ef-4270-b8a7-3601b8dbc80c",
       "name": "Executor",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3600,
+        3840,
         0
       ],
       "parameters": {
@@ -999,7 +1012,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $('Harness').last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $('Harness').last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Follow the `phase:qa-execute` dispatch in ${CLAUDE_PLUGIN_ROOT}/skills/cc10x-router/references/qa-workflow.md (its TaskCreate description is your brief). QA artifacts live in .cc10x/qa/{workflow_uuid}/."
           },
           "matchingColumns": [],
@@ -1072,21 +1085,104 @@
       }
     },
     {
-      "id": "908b379e-c427-4cc0-ac80-7015a6b95910",
-      "name": "Done",
+      "id": "7bdc5256-6cfc-4651-895e-f6bc27ed0997",
+      "name": "QA Outcome",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4080,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6d3a51bc-a8a6-43b2-8485-ac7705f735df",
+                    "leftValue": "={{ $json.status === 'PASS' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "All passed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dbc7d0f6-76e6-45ca-bd32-b043f4b763d1",
+                    "leftValue": "={{ $json.status === 'FAIL' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Bugs found"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other"
+        }
+      }
+    },
+    {
+      "id": "9a99830e-027e-4410-ab44-071ac7d1edb7",
+      "name": "All Passed",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3840,
-        0
+        4320,
+        -160
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "52c792e5-1432-463d-b773-a39625dca70f",
+              "id": "62429686-a94e-4a1a-bc43-2da423a14bce",
               "name": "workflow",
               "value": "QA",
+              "type": "string"
+            },
+            {
+              "id": "d5d22df1-d5a8-40bd-b546-f510e25146c6",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "0f9ce66b-ee3e-4f05-8d98-558b1a669b22",
+              "name": "summary",
+              "value": "={{ 'QA passed: every scenario is green. Report: ' + $json.outputFile }}",
               "type": "string"
             }
           ]
@@ -1096,28 +1192,70 @@
       }
     },
     {
-      "id": "b313a789-c3a2-4080-91a6-d536bf258bfc",
+      "id": "3c49c4bd-fa87-4eaa-b9e9-06dec903f640",
+      "name": "Bugs Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4320,
+        40
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "24773839-585f-48a0-9dd9-88f939e08430",
+              "name": "workflow",
+              "value": "QA",
+              "type": "string"
+            },
+            {
+              "id": "863c30ad-66bb-47d2-b0b8-1005770be8bc",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "2e8ba05e-dcfc-4a38-8f3f-953cc8b48a05",
+              "name": "summary",
+              "value": "={{ 'QA found failing scenarios; bug candidates and repro steps are in ' + $json.outputFile + '. To fix one: /cc10x DEBUG: <bug>' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "1b432301-9730-4e7b-bbd6-381fa937edba",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3360,
+        4320,
         300
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "df168a2c-1f9a-4888-965c-c5df9bf981d5",
+              "id": "89b8d31e-41c7-400a-a415-26d7dacddaf0",
               "name": "workflow",
               "value": "QA",
               "type": "string"
             },
             {
-              "id": "dbc216ba-3919-4ce0-a2d8-dd0fbf43cb1f",
+              "id": "e729751d-cf02-4f51-bfca-17a01da8899f",
               "name": "ok",
               "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "90cfa96b-7e0d-47db-ad35-ff3a23cd8657",
+              "name": "summary",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "type": "string"
             }
           ]
         },
@@ -1126,12 +1264,28 @@
       }
     },
     {
-      "id": "624a73a9-5ed7-4d86-b5dc-632e4319abef",
-      "name": "Note 24",
+      "id": "72bb21c3-6924-41bd-bafa-d2d3845979f5",
+      "name": "Note 27",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2580,
+        180,
+        -240
+      ],
+      "parameters": {
+        "content": "## Gather context\ngit + files, no model call. Every agent reads `context.md`.",
+        "width": 220,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "af02ede7-dc43-4d44-b9e3-660c0909dc06",
+      "name": "Note 28",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2820,
         -240
       ],
       "parameters": {
@@ -1142,24 +1296,40 @@
       }
     },
     {
-      "id": "a0238e04-46b6-427d-943c-71e98a00f39a",
-      "name": "Note 25",
+      "id": "553f5ece-6cfc-4e09-8d35-f7aadbbe27a2",
+      "name": "Note 29",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3540,
+        3780,
         -240
       ],
       "parameters": {
-        "content": "## 7 · Execute\nRuns the scenarios and reports bugs. Fix them with `/cc10x DEBUG: …`.",
+        "content": "## 7 · Execute\nRuns the scenarios against the real system.",
         "width": 460,
         "height": 400,
         "color": 6
       }
+    },
+    {
+      "id": "61a6a04f-3d67-490b-b01c-dd68eb4b65c1",
+      "name": "Note 30",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4260,
+        -240
+      ],
+      "parameters": {
+        "content": "## Outcome\nBugs → suggests a DEBUG; QA never edits product code.",
+        "width": 220,
+        "height": 700,
+        "color": 4
+      }
     }
   ],
   "connections": {
-    "Start": {
+    "Gather Context": {
       "main": [
         [
           {
@@ -1315,6 +1485,17 @@
         ]
       ]
     },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Gather Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Reviewer": {
       "main": [
         [
@@ -1370,7 +1551,32 @@
       "main": [
         [
           {
-            "node": "Done",
+            "node": "QA Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA Outcome": {
+      "main": [
+        [
+          {
+            "node": "All Passed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bugs Found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped",
             "type": "main",
             "index": 0
           }

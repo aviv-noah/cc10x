@@ -19,6 +19,9 @@ if (-not (Test-Path $n8n)) {
     if ($LASTEXITCODE) { throw 'npm install n8n failed' }
     $Import = $true
 }
+# Restart: stop an n8n that is already listening on 5678.
+$old = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 5678 -State Listen -ErrorAction SilentlyContinue
+if ($old) { Stop-Process -Id $old.OwningProcess -Force; Start-Sleep 3 }
 if ($Import) {
     & $n8n import:workflow --separate --input="$PSScriptRoot\workflows"
     # n8n 2.x only publishes a workflow once every sub-workflow it calls is published.

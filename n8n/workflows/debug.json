@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "39129d9b-5aba-47a7-9847-3cd9cf002e2c",
+      "id": "f7f5561e-d23d-48f6-81d7-7f16895ed66b",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,12 +17,25 @@
       }
     },
     {
-      "id": "7738820d-f080-4a8f-89d0-fec8083072d3",
+      "id": "c1fa9274-56bf-4eb8-bf3f-a4b39256156e",
+      "name": "Gather Context",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" context {{ JSON.stringify($('Start').first().json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "aa4d18c7-5932-4786-85c8-df7c92bd0204",
       "name": "Investigator",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        240,
+        480,
         0
       ],
       "parameters": {
@@ -38,7 +51,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile || '' }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ($json.outputFile || '')].filter(Boolean).join('\\n') }}",
             "extra": "={{ $json.outputFile ? \"REMEDIATION (REM-FIX): the previous attempt was rejected. Fix every finding in the context files, then report as usual.\" : '' }}"
           },
           "matchingColumns": [],
@@ -111,47 +124,94 @@
       }
     },
     {
-      "id": "fc1e235a-bfa9-42d5-b9e8-b3171dc7e23c",
-      "name": "Fixed?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
+      "id": "45ab13ea-28f5-4294-972a-d2f21a98ee17",
+      "name": "Fix Outcome",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
-        480,
+        720,
         0
       ],
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
+        "rules": {
+          "values": [
             {
-              "id": "6e10bcfc-b742-43ed-98d3-9e5d3e280fb5",
-              "leftValue": "={{ $json.ok }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b64b8936-1b09-4da8-bfb0-5f4c20711ee8",
+                    "leftValue": "={{ $json.status === 'FIXED' && $json.ok }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fixed"
             }
-          ],
-          "combinator": "and"
+          ]
         },
         "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Not fixed"
+        }
+      }
+    },
+    {
+      "id": "7eeeeb3b-e843-4e16-a8a5-c8fc304cde20",
+      "name": "Not Fixed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "37f938a0-b45c-4926-86e4-dcd6d848e345",
+              "name": "workflow",
+              "value": "DEBUG",
+              "type": "string"
+            },
+            {
+              "id": "d9c3cd7b-f871-424c-9cc4-fdfa5eeb0af3",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "d312e745-7c88-4c9b-b8c3-fc2790dc1fd0",
+              "name": "summary",
+              "value": "={{ 'No fix yet (' + $json.status + '). Root cause so far: ' + ($json.fields.ROOT_CAUSE || 'unknown') + '. Report: ' + $json.outputFile }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
         "options": {}
       }
     },
     {
-      "id": "0d6afe22-8db6-4c9b-858d-8ce58069f9ae",
+      "id": "73da760f-115b-4881-b34d-92f41151c533",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        720,
+        960,
         0
       ],
       "parameters": {
@@ -167,8 +227,8 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
-            "extra": "Review the debug fix (current uncommitted changes in the workspace)."
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
+            "extra": "Review the debug fix: changes since the BASE sha in context.md plus uncommitted changes."
           },
           "matchingColumns": [],
           "schema": [
@@ -240,12 +300,12 @@
       }
     },
     {
-      "id": "fad6dc6b-26f3-47a9-97b4-2e929b6f3d1f",
+      "id": "31b5e65e-424b-4a4d-8928-127affb912c1",
       "name": "Fix approved?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
+        1200,
         0
       ],
       "parameters": {
@@ -258,7 +318,7 @@
           },
           "conditions": [
             {
-              "id": "182a4354-25c5-403c-93a7-0bfcecdff3e7",
+              "id": "7079769a-2de8-4f9d-9c6a-6bf35b5d6f1c",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -275,12 +335,12 @@
       }
     },
     {
-      "id": "48c76a9d-5530-4909-9e7a-2477ed5c77b0",
+      "id": "e0f956d2-d604-470d-9859-83011721c722",
       "name": "Verifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1200,
+        1440,
         0
       ],
       "parameters": {
@@ -296,7 +356,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $('Investigator').last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $('Investigator').last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "Verify the fix works end-to-end."
           },
           "matchingColumns": [],
@@ -369,12 +429,12 @@
       }
     },
     {
-      "id": "22e647f2-4e58-48fd-b880-5d9bec4e403a",
+      "id": "ae49e69e-3719-4bcd-8a28-ec5b02f14b34",
       "name": "Verified?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "parameters": {
@@ -387,7 +447,7 @@
           },
           "conditions": [
             {
-              "id": "61c46362-adb5-4d77-859a-5a763f672bcd",
+              "id": "cc4f498c-c54c-4925-85c1-378c6957a08c",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -404,21 +464,33 @@
       }
     },
     {
-      "id": "5fe85813-358b-4132-9046-6e2ff69bd342",
-      "name": "Done",
+      "id": "c95fcb37-58aa-4684-baa4-17a0b92757fa",
+      "name": "Fixed",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1920,
         0
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "38e9d2e3-ad15-43f8-b003-c3d5000d746a",
+              "id": "067b1228-43fc-449f-aad6-7654a8117aa6",
               "name": "workflow",
               "value": "DEBUG",
+              "type": "string"
+            },
+            {
+              "id": "507ae54c-2797-464a-8c9a-faf7e0a1511d",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "c0c8d11f-5a97-4ce4-94e7-b0662e003b2b",
+              "name": "summary",
+              "value": "={{ 'Fixed: ' + ($('Investigator').last().json.fields.ROOT_CAUSE || 'see the report') + '. Reviewed and verified; the changes are uncommitted in ' + $('Start').first().json.workspace + ' (review with git diff).' }}",
               "type": "string"
             }
           ]
@@ -428,12 +500,12 @@
       }
     },
     {
-      "id": "35b01aba-5362-473d-95d8-7366ec6072ca",
+      "id": "ea8bb4d3-9d3e-4edd-830a-f3394a920e54",
       "name": "Retries left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1200,
+        1440,
         260
       ],
       "parameters": {
@@ -446,7 +518,7 @@
           },
           "conditions": [
             {
-              "id": "d3157b71-5c06-4334-974c-b8de83c966fc",
+              "id": "7a6aec8c-ec47-4197-9b5c-bae756cad9f3",
               "leftValue": "={{ $runIndex < 2 }}",
               "rightValue": "",
               "operator": {
@@ -463,28 +535,34 @@
       }
     },
     {
-      "id": "4a207145-4157-4571-be78-6fa95c897919",
+      "id": "5e23671e-c323-4eff-b302-fb80050542db",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1920,
         260
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "92b3ef51-2e87-49e1-9f91-e8bc1bf90502",
+              "id": "950377d3-6801-40da-ae1f-f628753493aa",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
             },
             {
-              "id": "408e762b-ac51-4323-a964-a22ceae02ab9",
+              "id": "4def7add-7715-44ca-9cd3-cd931506bd35",
               "name": "ok",
               "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "e2daab8e-087e-4ec3-8127-a83b0685931b",
+              "name": "summary",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "type": "string"
             }
           ]
         },
@@ -493,8 +571,8 @@
       }
     },
     {
-      "id": "604124aa-99f2-4ebf-a126-af94ebdaebd8",
-      "name": "Note 11",
+      "id": "59c3a7a9-be7a-4167-8a15-9d2be75b7def",
+      "name": "Note 13",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -502,51 +580,67 @@
         -240
       ],
       "parameters": {
-        "content": "## 1 · Investigate & fix\nRoot cause first, then the fix and a regression test.",
-        "width": 460,
+        "content": "## Gather context\ngit + files, no model call. Every agent reads `context.md`.",
+        "width": 220,
         "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "c485dbd1-ca44-40ab-80cd-04ce89206f62",
+      "name": "Note 14",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -240
+      ],
+      "parameters": {
+        "content": "## Investigate & fix\nRoot cause first, then the fix and a regression test.",
+        "width": 460,
+        "height": 600,
         "color": 4
       }
     },
     {
-      "id": "5eb9b639-1d31-4b99-9882-a13eb43f2d83",
-      "name": "Note 12",
+      "id": "a7236435-b3ca-4ed3-a320-5999c048c0cd",
+      "name": "Note 15",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        660,
+        900,
         -240
       ],
       "parameters": {
-        "content": "## 2 · Review\nIs the fix correct and minimal?",
+        "content": "## Review\nIs the fix correct and minimal?",
         "width": 460,
         "height": 400,
         "color": 5
       }
     },
     {
-      "id": "34474865-d80b-4c1b-8e4b-abd42c9d0d2d",
-      "name": "Note 13",
+      "id": "9d4ca0cf-cadc-4460-8139-5ce2a674168b",
+      "name": "Note 16",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1140,
+        1380,
         -240
       ],
       "parameters": {
-        "content": "## 3 · Verify\nProves the bug is gone end to end.",
+        "content": "## Verify\nProves the bug is gone end to end.",
         "width": 700,
         "height": 400,
         "color": 6
       }
     },
     {
-      "id": "bc39d41e-d0b0-49ab-9dc2-dceb9f0c0abb",
-      "name": "Note 14",
+      "id": "cc26f80e-12c3-44e0-b1c9-a40fb01ba5da",
+      "name": "Note 17",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1140,
+        1380,
         200
       ],
       "parameters": {
@@ -562,6 +656,17 @@
       "main": [
         [
           {
+            "node": "Gather Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Context": {
+      "main": [
+        [
+          {
             "node": "Investigator",
             "type": "main",
             "index": 0
@@ -573,14 +678,14 @@
       "main": [
         [
           {
-            "node": "Fixed?",
+            "node": "Fix Outcome",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fixed?": {
+    "Fix Outcome": {
       "main": [
         [
           {
@@ -591,7 +696,7 @@
         ],
         [
           {
-            "node": "Stopped",
+            "node": "Not Fixed",
             "type": "main",
             "index": 0
           }
@@ -642,7 +747,7 @@
       "main": [
         [
           {
-            "node": "Done",
+            "node": "Fixed",
             "type": "main",
             "index": 0
           }

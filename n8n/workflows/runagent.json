@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "3d7e0784-d24b-4166-bd94-db7ff3e20281",
+      "id": "74160587-a746-4c20-a19f-75ea3bcf6d87",
       "name": "Input",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -38,7 +38,7 @@
       }
     },
     {
-      "id": "187cabf8-63dc-4089-b2d6-3dc678e6d90d",
+      "id": "9d6ee21a-df6f-447b-9ba5-b70e0c3403db",
       "name": "Prepare Prompt",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -51,7 +51,7 @@
       }
     },
     {
-      "id": "2065d493-d57a-49c3-ab5e-129d234284b2",
+      "id": "11f8d68a-a993-4b77-9aa6-77b7de063934",
       "name": "Call Copilot",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -64,7 +64,7 @@
       }
     },
     {
-      "id": "b0953b5a-2915-4af9-a856-9ad15c07a766",
+      "id": "3d677f87-0d31-4fa8-96db-0103f2c6b3c4",
       "name": "Check Verdict",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -73,11 +73,11 @@
         0
       ],
       "parameters": {
-        "jsCode": "// Turns the agent's report into the verdict the workflow gates on ({{ $json.ok }}).\n// Every cc10x agent starts its report with: CONTRACT {\"s\":\"<STATUS>\",\"b\":<blocking>,\"cr\":<critical count>}\n\n// Statuses that let the flow continue. Add your own agents' pass statuses here.\nconst PASS = ['PASS', 'APPROVE', 'CLEAN', 'FIXED', 'COMPLETE', 'PLAN_CREATED', 'DECISION_RFC_CREATED',\n  'TRIAGED', 'CANDIDATES_FOUND', 'NO_CANDIDATES', 'SKIPPED'];\n\nconst prep = JSON.parse($('Prepare Prompt').first().json.stdout);\nconst run = JSON.parse($input.first().json.stdout);\nconst text = run.output || run.error || '';\n\nconst m = text.match(/^\\s*CONTRACT\\s+(\\{.*\\})\\s*$/m);\nlet c = {};\nif (m) { try { c = JSON.parse(m[1]); } catch (e) { /* fall back to the YAML STATUS: line */ } }\nconst failed = !!run.error || run.exitCode !== 0;\nconst status = failed ? 'ERROR' : String(c.s || (text.match(/^STATUS:\\s*([A-Z_]+)/m) || [])[1] || 'NO_CONTRACT').toUpperCase();\nconst blocking = failed || c.b === true;\n\nreturn [{ json: {\n  agent: prep.agent, readOnly: !!prep.readOnly, status, blocking, criticalCount: Number(c.cr) || 0,\n  ok: !blocking && PASS.includes(status),   // no contract, an unknown status or a crash all stop the flow\n  runDir: prep.runDir, promptFile: prep.promptFile, outputFile: run.outputFile || prep.outputFile, output: text,\n} }];"
+        "jsCode": "// Turns the agent's report into the verdict the workflows route on ({{ $json.ok }}, {{ $json.status }}, {{ $json.fields }}).\n// Every cc10x agent starts its report with: CONTRACT {\"s\":\"<STATUS>\",\"b\":<blocking>,\"cr\":<critical count>}\n\n// Statuses that let the flow continue. Add your own agents' pass statuses here.\nconst PASS = ['PASS', 'APPROVE', 'CLEAN', 'FIXED', 'COMPLETE', 'PLAN_CREATED', 'DECISION_RFC_CREATED',\n  'TRIAGED', 'CANDIDATES_FOUND', 'NO_CANDIDATES', 'SKIPPED'];\n\nconst prep = JSON.parse($('Prepare Prompt').first().json.stdout);\nconst run = JSON.parse($input.first().json.stdout);\nconst text = run.output || run.error || '';\n\nconst m = text.match(/^\\s*CONTRACT\\s+(\\{.*\\})\\s*$/m);\nlet c = {};\nif (m) { try { c = JSON.parse(m[1]); } catch (e) { /* fall back to the YAML STATUS: line */ } }\nconst failed = !!run.error || run.exitCode !== 0;\nconst status = failed ? 'ERROR' : String(c.s || (text.match(/^STATUS:\\s*([A-Z_]+)/m) || [])[1] || 'NO_CONTRACT').toUpperCase();\nconst blocking = failed || c.b === true;\n\n// Top-level \"KEY: value\" lines of the agent's YAML block (PLAN_FILE, BRIEF_PATH, NEEDS_GRILLING, ROOT_CAUSE, ...).\nconst fields = {};\nconst yaml = (text.match(/```ya?ml[^\\n]*\\n([\\s\\S]*?)```/) || [])[1] || '';\nfor (const line of yaml.split(/\\r?\\n/)) {\n  const f = line.match(/^([A-Z][A-Z0-9_]*):\\s*(.*)$/);\n  if (!f || f[1] in fields) continue;\n  let v = f[2].trim();\n  if (/^\".*\"$/.test(v)) { try { v = JSON.parse(v); } catch (e) { v = v.slice(1, -1); } }   // \"a\\\\b\" -> a\\b\n  fields[f[1]] = v;\n}\n\nreturn [{ json: {\n  agent: prep.agent, readOnly: !!prep.readOnly, status, blocking, criticalCount: Number(c.cr) || 0,\n  ok: !blocking && PASS.includes(status),   // no contract, an unknown status or a crash all stop the flow\n  fields, runDir: prep.runDir, promptFile: prep.promptFile, outputFile: run.outputFile || prep.outputFile, output: text,\n} }];"
       }
     },
     {
-      "id": "4b5fc697-6d00-4c82-9c4f-9b8cd2dbc464",
+      "id": "662c30d3-55b8-4382-9772-5bf6a1977113",
       "name": "Note 5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -93,7 +93,7 @@
       }
     },
     {
-      "id": "9b45d4d0-abe3-4d38-b274-8e6ae61a0113",
+      "id": "5b724b02-d848-4b92-9422-99f3b3f2e80c",
       "name": "Note 6",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -109,7 +109,7 @@
       }
     },
     {
-      "id": "8f61f65a-6464-46c8-a169-68ca660def9a",
+      "id": "ffe7d9fc-e72e-451b-a502-fa74edf5f538",
       "name": "Note 7",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -125,7 +125,7 @@
       }
     },
     {
-      "id": "866a301a-3380-41ea-aacc-4cb4497926f8",
+      "id": "0f021ef9-7d72-4004-997e-375f7ed55b4f",
       "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -134,7 +134,7 @@
         -220
       ],
       "parameters": {
-        "content": "**Check Verdict** - reads the CONTRACT line and sets `ok`. Edit the PASS list here to change what counts as a pass.",
+        "content": "**Check Verdict** - reads the CONTRACT line and YAML fields, sets `ok`. Edit the PASS list here to change what counts as a pass.",
         "width": 220,
         "height": 180,
         "color": 7

@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "2afdf067-2a1a-4b6c-b5c0-e2dd76fc6f28",
+      "id": "482bb557-f3ff-44dc-8c69-9b785a539484",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,12 +17,49 @@
       }
     },
     {
-      "id": "2af208d9-e143-48a4-a4b1-e461871c21bd",
+      "id": "59d2429a-2a30-461f-95a5-b24fe75279ae",
+      "name": "Fetch Issue",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ae4d875-8759-43a4-8de2-507077e418a9",
+              "name": "issue",
+              "value": "={{ $('Start').first().json.request }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "1764b1d2-d142-4ad7-b0fa-acadf0e50c51",
+      "name": "Gather Context",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" context {{ JSON.stringify($('Start').first().json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "3c9cce18-facd-4a4e-b5d8-2f025ae05c61",
       "name": "Triage",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        240,
+        720,
         0
       ],
       "parameters": {
@@ -35,10 +72,260 @@
           "mappingMode": "defineBelow",
           "value": {
             "agent": "triage-agent",
-            "task": "={{ $('Start').first().json.request }}",
+            "task": "={{ $('Fetch Issue').first().json.issue }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ($('Grill').isExecuted ? $('Grill').last().json.outputFile : '')].filter(Boolean).join('\\n') }}",
+            "extra": "={{ $('Grill').isExecuted ? 'SECOND PASS: the grilling notes are in your context files. Brief the sharpened issue. Set NEEDS_GRILLING=true again only if a human must decide.' : '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "agent",
+              "displayName": "agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "workspace",
+              "displayName": "workspace",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "runId",
+              "displayName": "runId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contextFiles",
+              "displayName": "contextFiles",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "extra",
+              "displayName": "extra",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e046c727-84f8-4a1c-ba70-500d5dea552e",
+      "name": "Outcome",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "fa0f61b8-d872-4ddc-ac2a-6a6fc2ac18c0",
+                    "leftValue": "={{ String($json.fields.NEEDS_GRILLING).toLowerCase() === 'true' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Needs grilling"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e54df212-a972-4800-9337-726b55781d82",
+                    "leftValue": "={{ $json.status === 'TRIAGED' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Brief ready"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c78beb56-b3e3-4fe1-ac4f-8d2e4786cf97",
+                    "leftValue": "={{ $json.status === 'NEEDS_INFO' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Needs info"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "595fe5cb-6faf-4da2-9d30-ec3de70e4c05",
+                    "leftValue": "={{ $json.status === 'WONTFIX' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Won't fix"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other"
+        }
+      }
+    },
+    {
+      "id": "4cd94b9f-8ac9-4ae7-a559-656955cbeea3",
+      "name": "Grill left?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        -420
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c19554fb-1cd9-4fd2-b515-a8a2bf1908b1",
+              "leftValue": "={{ $runIndex < 1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "307a014a-ad9c-4bdb-808c-b0694e10cdd3",
+      "name": "Grill",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        -520
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xRunAgent001",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "grill",
+            "task": "={{ $('Fetch Issue').first().json.issue }}",
+            "workspace": "={{ $('Start').first().json.workspace }}",
+            "runId": "={{ $('Start').first().json.runId }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": ""
           },
           "matchingColumns": [],
@@ -111,21 +398,68 @@
       }
     },
     {
-      "id": "e9ea7dc4-a4a1-4705-87f3-47cb0ca933f4",
-      "name": "Done",
+      "id": "d24bdf55-6397-49d6-984a-de9e8424cab7",
+      "name": "Grilled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        -520
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "21d02319-9e5d-4270-8aac-2ef17c659505",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "c920a6a5-7b8e-4d11-9d87-13e92551facd",
+      "name": "Needs a Human",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        0
+        1440,
+        -320
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "5430b0b6-78da-46d5-9911-ee1dadbbc5cf",
+              "id": "b62a44af-dfed-4579-afc4-ca6ba2621556",
               "name": "workflow",
               "value": "TRIAGE",
+              "type": "string"
+            },
+            {
+              "id": "5ee0ef6e-78dd-4c8b-bc77-b5d2a2683b61",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "3a140832-aa43-4616-a31b-c53a86f6d9f2",
+              "name": "summary",
+              "value": "={{ 'Still too vague after grilling; a human must decide. Open questions: ' + $('Grill').last().json.outputFile }}",
               "type": "string"
             }
           ]
@@ -135,8 +469,152 @@
       }
     },
     {
-      "id": "5d1a2183-b4f1-4344-900b-77fb7579c946",
-      "name": "Note 4",
+      "id": "a09abe58-0e5b-42ea-9c8e-793b39e356ff",
+      "name": "Brief Ready",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        -160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d9e6adf4-2814-4f24-a044-e546318ec259",
+              "name": "workflow",
+              "value": "TRIAGE",
+              "type": "string"
+            },
+            {
+              "id": "cc811193-8e11-4d91-a1c1-6afe8ccde369",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "3116e419-7306-47fa-a635-25154a085343",
+              "name": "summary",
+              "value": "={{ 'Triaged: ' + ($json.fields.CATEGORY || '?') + ', ' + ($json.fields.STATE || '?') + '. Brief: ' + ($json.fields.BRIEF_PATH || $json.outputFile) + ($json.fields.STATE === 'ready-for-agent' ? '. Next: /cc10x BUILD: implement the brief at ' + $json.fields.BRIEF_PATH : '. This one needs a human (see the brief).') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "ad15725d-65dd-4f89-ba62-451f1a177b66",
+      "name": "Needs Info",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        40
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b7f55f46-8b2a-4c49-af17-dda01d7082f0",
+              "name": "workflow",
+              "value": "TRIAGE",
+              "type": "string"
+            },
+            {
+              "id": "5998b0d7-7cf9-439e-bd09-6cfee318d179",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "45fd83df-164a-40dc-b8cc-9231069feb14",
+              "name": "summary",
+              "value": "={{ 'The reporter must answer some questions first; they are in ' + $json.outputFile }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0d73e678-87a8-4dcf-a1e1-c9341e1287e8",
+      "name": "Won't Fix",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0f0a4ee-087e-405f-a668-05db10f1fb8f",
+              "name": "workflow",
+              "value": "TRIAGE",
+              "type": "string"
+            },
+            {
+              "id": "b8de3470-8778-4174-b85d-3db004015e30",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "94c6993f-4cdf-4cd3-aeb9-4a90bbd727e8",
+              "name": "summary",
+              "value": "={{ 'Won\\'t fix: the reason is in ' + $json.outputFile }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "fa808c5a-fa0e-4df8-8c48-f3dede30e696",
+      "name": "Stopped",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        440
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfb0e667-3c1c-41f2-8f5d-ef37f5135b73",
+              "name": "workflow",
+              "value": "TRIAGE",
+              "type": "string"
+            },
+            {
+              "id": "93f38152-2cff-4be6-979f-4e7b9337849e",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "4bb82311-9e56-4acf-8625-d6c7d8f43789",
+              "name": "summary",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e4c95206-29c2-40ff-9a78-46a4d333d143",
+      "name": "Note 14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -144,15 +622,101 @@
         -240
       ],
       "parameters": {
-        "content": "## Triage\nCategorizes and verifies an issue, then writes an agent-ready brief. Never writes code.",
+        "content": "## Fetch issue\nToday: the request text. Swap in an HSD/ADO/GitHub node later; it must output `issue`.",
+        "width": 220,
+        "height": 400,
+        "color": 6
+      }
+    },
+    {
+      "id": "6bb4039d-d0a7-4d6b-bd4a-3b7d9e7e9a46",
+      "name": "Note 15",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -240
+      ],
+      "parameters": {
+        "content": "## Gather context\ngit + files, no model call. Every agent reads `context.md`.",
+        "width": 220,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "f03f6beb-9cc4-4d12-ba2a-4d0fc13b6271",
+      "name": "Note 16",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -240
+      ],
+      "parameters": {
+        "content": "## Triage\nVerifies, de-duplicates, categorizes and writes an agent-ready brief. Never writes code.",
         "width": 460,
         "height": 400,
         "color": 5
+      }
+    },
+    {
+      "id": "c2c1df44-1e21-477d-93ec-f587c52ed271",
+      "name": "Note 17",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -240
+      ],
+      "parameters": {
+        "content": "## Outcome\nEach ending prints a summary and the next step.",
+        "width": 220,
+        "height": 860,
+        "color": 4
+      }
+    },
+    {
+      "id": "aec1264c-4898-41cb-b00d-1e02f77c42cd",
+      "name": "Note 18",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -720
+      ],
+      "parameters": {
+        "content": "## Grill (once)\nVague issue → answer what the code can, list what only a human can, then triage again.",
+        "width": 700,
+        "height": 460,
+        "color": 3
       }
     }
   ],
   "connections": {
     "Start": {
+      "main": [
+        [
+          {
+            "node": "Fetch Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Issue": {
+      "main": [
+        [
+          {
+            "node": "Gather Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Context": {
       "main": [
         [
           {
@@ -167,7 +731,93 @@
       "main": [
         [
           {
-            "node": "Done",
+            "node": "Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outcome": {
+      "main": [
+        [
+          {
+            "node": "Grill left?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Brief Ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Won't Fix",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grill left?": {
+      "main": [
+        [
+          {
+            "node": "Grill",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs a Human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grill": {
+      "main": [
+        [
+          {
+            "node": "Grilled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grilled?": {
+      "main": [
+        [
+          {
+            "node": "Triage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped",
             "type": "main",
             "index": 0
           }

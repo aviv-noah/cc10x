@@ -1,4 +1,6 @@
-// File-system half of the n8n "cc10x - Run Agent" workflow. Each command prints one JSON object.
+// File-system half of the n8n workflows. Each command prints one JSON object.
+//   node run-agent.mjs context <base64 JSON {workspace, runId, request?, workflow?}>
+//     -> {contextFile, runDir, baseSha, branch, uncommittedFiles} or {error}      ("Gather Context" node)
 //   node run-agent.mjs prepare <base64 JSON {agent, task, workspace, runId, contextFiles?, extra?}>
 //     -> {agent, workspace, readOnly, agentFile, runDir, promptFile, outputFile} or {error}
 //   node run-agent.mjs call <base64 JSON from prepare>
@@ -45,6 +47,42 @@ export function prepare(input) {
   };
 }
 
+// Facts every agent in the run gets, collected once with plain git/fs (no model call). BASE is recorded
+// before any agent edits, so reviewers and verifiers can diff BASE..HEAD plus the uncommitted changes.
+export function gatherContext(input) {
+  const ws = input.workspace;
+  if (!ws || !existsSync(ws)) return { error: `Workspace not found: ${ws}` };
+  const runDir = join(ws, '.cc10x', 'n8n', String(input.runId || 'adhoc'));
+  mkdirSync(runDir, { recursive: true });
+  const git = (...a) => {
+    const r = spawnSync('git', ['-C', ws, ...a], { encoding: 'utf8' });
+    return r.status === 0 ? r.stdout.trim() : '';
+  };
+  const block = (s, max = 60) => {
+    const lines = (s || '(none)').split('\n');
+    return '```\n' + lines.slice(0, max).join('\n') + (lines.length > max ? `\n… ${lines.length - max} more` : '') + '\n```';
+  };
+  const baseSha = git('rev-parse', 'HEAD') || 'unavailable';
+  const branch = git('rev-parse', '--abbrev-ref', 'HEAD') || 'not a git repo';
+  const status = git('status', '--short');
+  const memory = existsSync(join(ws, '.cc10x')) ? readdirSync(join(ws, '.cc10x')).filter(f => f.endsWith('.md')) : [];
+  const contextFile = join(runDir, 'context.md');
+  writeFileSync(contextFile, [
+    '# Run context (gathered by n8n before any agent ran)',
+    `- Workflow: ${input.workflow || 'n/a'}`,
+    `- Request: ${input.request || ''}`,
+    `- Repo: ${ws}`,
+    `- Branch: ${branch}`,
+    `- BASE sha: ${baseSha} (this run's work = BASE..HEAD plus uncommitted changes)`,
+    '', '## Uncommitted changes at start (git status --short)', block(status),
+    '', '## Diff stat vs HEAD at start', block(git('diff', '--stat', 'HEAD')),
+    '', '## Recent commits', block(git('log', '--oneline', '-5')),
+    '', '## Top-level entries', block(readdirSync(ws).filter(f => f !== '.git').join('\n')),
+    '', `## cc10x memory files (.cc10x/): ${memory.length ? memory.join(', ') : 'none'}`, '',
+  ].join('\n'));
+  return { contextFile, runDir, baseSha, branch, uncommittedFiles: status ? status.split('\n').length : 0 };
+}
+
 function copilotCommand() {
   // ponytail: COPILOT_BIN may point at a .mjs (e.g. fake-copilot.mjs for dry runs) or a .exe
   const bin = process.env.COPILOT_BIN || 'copilot';
@@ -72,7 +110,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   let result;
   try {
     const input = JSON.parse(Buffer.from(arg || '', 'base64').toString('utf8'));
-    result = cmd === 'prepare' ? prepare(input) : cmd === 'call' ? call(input) : { error: `Unknown command: ${cmd}` };
+    result = cmd === 'context' ? gatherContext(input) : cmd === 'prepare' ? prepare(input) : cmd === 'call' ? call(input)
+      : { error: `Unknown command: ${cmd}` };
   } catch (e) {
     result = { error: String(e && e.stack || e) };
   }

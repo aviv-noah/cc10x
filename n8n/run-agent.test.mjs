@@ -1,8 +1,8 @@
-// node n8n/run-agent.test.mjs  — checks the Run Agent pieces: prepare, call (with fake Copilot) and the
+// node n8n/run-agent.test.mjs  — checks the script commands (context, prepare, call with fake Copilot) and the
 // "Check Verdict" Code node exactly as it is stored in workflows/runagent.json.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,9 @@ assert.equal(verdictOf('blah\n```yaml\nSTATUS: CLEAN\n```').status, 'CLEAN', 'fa
 assert.equal(verdictOf('no contract here').ok, false, 'fails closed without a contract');
 assert.equal(verdictOf('CONTRACT {"s":"PASS","b":false,"cr":0}', 1).status, 'ERROR', 'a crashed CLI is an ERROR');
 assert.equal(checkVerdict('{"agent":"x","error":"Unknown agent: x"}', '{"agent":"x","error":"Unknown agent: x"}').ok, false);
+const planned = verdictOf('CONTRACT {"s":"PLAN_CREATED","b":false,"cr":0}\n```yaml\r\nSTATUS: PLAN_CREATED\r\nPLAN_FILE: "docs/plans/x.md"\r\nNEEDS_GRILLING: false\r\n  NESTED: no\r\n```\nPLAN_FILE: later');
+assert.deepEqual(planned.fields, { STATUS: 'PLAN_CREATED', PLAN_FILE: 'docs/plans/x.md', NEEDS_GRILLING: 'false' }, 'YAML fields, quotes and CRLF handled');
+assert.equal(verdictOf('```yaml\nBRIEF_PATH: ".scratch\\\\a\\\\brief.md"\n```').fields.BRIEF_PATH, '.scratch\\a\\brief.md', 'quoted escapes decoded');
 
 // read-only detection
 assert.equal(isReadOnly('---\ntools: Read, Bash, Grep\n---'), true);
@@ -36,6 +39,13 @@ assert.equal(isReadOnly('---\ntools: Read, Edit, Write, Bash\n---'), false);
 
 // prepare -> call -> Check Verdict, end to end with the fake Copilot
 const ws = mkdtempSync(join(tmpdir(), 'cc10x-ws-'));
+const ctx = JSON.parse(script('context', { workspace: ws, runId: 't1', request: 'do X', workflow: 'BUILD' }));
+assert.equal(ctx.branch, 'not a git repo');
+assert.match(readFileSync(ctx.contextFile, 'utf8'), /- Request: do X/);
+const repo = here('..');
+const rctx = JSON.parse(script('context', { workspace: repo, runId: 'selftest' }));
+assert.match(rctx.baseSha, /^[0-9a-f]{40}$/, 'BASE sha recorded in a git repo');
+rmSync(rctx.runDir, { recursive: true, force: true });
 const prep = script('prepare', { agent: 'code-reviewer', task: 'review "it" & <stuff>', workspace: ws, runId: 't1' });
 const p = JSON.parse(prep);
 assert.equal(p.readOnly, true);

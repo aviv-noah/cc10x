@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "89069381-47f1-48eb-9b86-ad217ab08e84",
+      "id": "b58b88a1-b583-46da-98f9-54d0ae724822",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,12 +17,25 @@
       }
     },
     {
-      "id": "63157989-a2eb-40f1-a6fc-28f7aa72e2ad",
+      "id": "45096b6b-e54c-4b46-baf3-a67c819dc2da",
+      "name": "Gather Context",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" context {{ JSON.stringify($('Start').first().json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "115c05f6-616a-47c5-ba9c-3855d3464b3d",
       "name": "Builder",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        240,
+        480,
         0
       ],
       "parameters": {
@@ -38,7 +51,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ''].filter(Boolean).join('\\n') }}",
             "extra": ""
           },
           "matchingColumns": [],
@@ -111,12 +124,12 @@
       }
     },
     {
-      "id": "575148dc-b668-4bbe-b562-49a49aa46413",
+      "id": "db430dcc-5f5c-4061-8bbb-11b05cf86477",
       "name": "Built?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        480,
+        720,
         0
       ],
       "parameters": {
@@ -129,7 +142,7 @@
           },
           "conditions": [
             {
-              "id": "cdd44348-2d75-47c4-88a4-b1fe609a4c64",
+              "id": "8bd049b4-fe7d-4936-86b9-1442480e977d",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -146,102 +159,8 @@
       }
     },
     {
-      "id": "63efaa37-cd17-4513-bf7f-1ad3e4b4c860",
+      "id": "f787c130-c023-4b39-b9a6-3a8bbebfe617",
       "name": "Reviewer",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        720,
-        0
-      ],
-      "parameters": {
-        "workflowId": {
-          "__rl": true,
-          "value": "cc10xRunAgent001",
-          "mode": "id"
-        },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "agent": "code-reviewer",
-            "task": "={{ $('Start').first().json.request }}",
-            "workspace": "={{ $('Start').first().json.workspace }}",
-            "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
-            "extra": "Review the current uncommitted changes in the workspace (git diff + untracked files) for the task."
-          },
-          "matchingColumns": [],
-          "schema": [
-            {
-              "id": "agent",
-              "displayName": "agent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "task",
-              "displayName": "task",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "workspace",
-              "displayName": "workspace",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "runId",
-              "displayName": "runId",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "contextFiles",
-              "displayName": "contextFiles",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "extra",
-              "displayName": "extra",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
-      }
-    },
-    {
-      "id": "a1715c6e-668e-4127-9c57-82ca4d91223a",
-      "name": "Hunter",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
@@ -257,12 +176,12 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "agent": "failure-hunter",
+            "agent": "code-reviewer",
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile }}",
-            "extra": "Hunt silent failures and edge cases in the current uncommitted changes for the task."
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
+            "extra": "Review the changes since the BASE sha in context.md plus uncommitted changes, for the task."
           },
           "matchingColumns": [],
           "schema": [
@@ -334,25 +253,119 @@
       }
     },
     {
-      "id": "59bf0480-c9d0-4f84-9183-03aba7d5279c",
-      "name": "Merge Review",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "94d3146c-ba19-49cb-b62f-d58b30acf3dc",
+      "name": "Hunter",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
       "position": [
         1200,
         0
       ],
       "parameters": {
-        "jsCode": "// Combine the parallel review and hunt verdicts into one gate input (upstream runs them in parallel).\nconst r = $('Reviewer').last().json, h = $('Hunter').last().json;\nreturn [{ json: { ...r, agent: `${r.agent}+${h.agent}`, status: `${r.status}/${h.status}`, ok: r.ok && h.ok,\n  outputFile: `${r.outputFile}\\n${h.outputFile}`, output: `${r.output}\\n\\n---\\n\\n${h.output}` } }];"
+        "workflowId": {
+          "__rl": true,
+          "value": "cc10xRunAgent001",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "failure-hunter",
+            "task": "={{ $('Start').first().json.request }}",
+            "workspace": "={{ $('Start').first().json.workspace }}",
+            "runId": "={{ $('Start').first().json.runId }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile].filter(Boolean).join('\\n') }}",
+            "extra": "Hunt silent failures and edge cases in the changes since the BASE sha in context.md plus uncommitted changes."
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "agent",
+              "displayName": "agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "workspace",
+              "displayName": "workspace",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "runId",
+              "displayName": "runId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contextFiles",
+              "displayName": "contextFiles",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "extra",
+              "displayName": "extra",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
       }
     },
     {
-      "id": "da8d50df-92be-4a58-a299-07de4ae23ab6",
+      "id": "8f287d75-63a8-47d8-a815-1d3190e0edf3",
+      "name": "Merge Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Combine the review and hunt verdicts into one gate input: both must be clean.\nconst r = $('Reviewer').last().json, h = $('Hunter').last().json;\nreturn [{ json: { ...r, agent: `${r.agent}+${h.agent}`, status: `${r.status}/${h.status}`, ok: r.ok && h.ok,\n  outputFile: `${r.outputFile}\\n${h.outputFile}`, output: `${r.output}\\n\\n---\\n\\n${h.output}` } }];"
+      }
+    },
+    {
+      "id": "4bffbe82-07b7-49cc-a5d2-3841fd24456d",
       "name": "Review clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "parameters": {
@@ -365,7 +378,7 @@
           },
           "conditions": [
             {
-              "id": "d599e16e-f663-436d-99d8-8b47dc61e5c2",
+              "id": "1245aea0-4a53-449f-a170-baaff495406d",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -382,12 +395,12 @@
       }
     },
     {
-      "id": "246627c2-ae96-4813-af48-d3023480fd70",
+      "id": "5ec24e1d-a359-48c0-871c-d26a870ad7f4",
       "name": "Verifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1680,
+        1920,
         0
       ],
       "parameters": {
@@ -403,7 +416,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": ""
           },
           "matchingColumns": [],
@@ -476,12 +489,12 @@
       }
     },
     {
-      "id": "ae04bb50-d0aa-4644-ab9a-416db9e578ff",
+      "id": "9c78bdf9-318d-4c17-bcaa-51e5c4ea80ba",
       "name": "Verified?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
+        2160,
         0
       ],
       "parameters": {
@@ -494,7 +507,7 @@
           },
           "conditions": [
             {
-              "id": "d9df0e8e-49f3-42c0-b92f-2c03f380b865",
+              "id": "2b5870e9-c1d3-44de-901a-cdb6dd7a3bae",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -511,12 +524,12 @@
       }
     },
     {
-      "id": "7ed36859-15b4-4e07-b13a-6fb4d446644a",
+      "id": "3f138064-ba7c-45c0-946c-0af2b6d35f40",
       "name": "Doc Sync",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2160,
+        2400,
         0
       ],
       "parameters": {
@@ -532,7 +545,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ($('Fix').isExecuted ? $('Fix') : $('Builder')).last().json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": ""
           },
           "matchingColumns": [],
@@ -605,21 +618,33 @@
       }
     },
     {
-      "id": "c3aa7483-6b01-423a-871b-fc147c5a8576",
-      "name": "Done",
+      "id": "897bae77-c2ba-4d65-891d-c5270e7c2958",
+      "name": "Built",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2400,
+        2640,
         0
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "bd258a46-1f93-4748-8efe-e48738d1f38e",
+              "id": "8359a710-4975-4f08-b5dc-cb07c55160eb",
               "name": "workflow",
               "value": "BUILD",
+              "type": "string"
+            },
+            {
+              "id": "fc0f94ce-7c16-4c17-bc6a-fcddeb41effa",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "3f779ed0-9426-4071-a48e-4ffff51aafe2",
+              "name": "summary",
+              "value": "={{ 'Built, reviewed, verified and docs synced. The changes are uncommitted in ' + $('Start').first().json.workspace + ' (review with git diff).' }}",
               "type": "string"
             }
           ]
@@ -629,12 +654,12 @@
       }
     },
     {
-      "id": "3cc1370e-2214-40ce-a1c4-9c1f8186f426",
+      "id": "1573c6e3-c8c6-4062-b5c5-29d9326d85d1",
       "name": "Retries left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1680,
+        1920,
         260
       ],
       "parameters": {
@@ -647,7 +672,7 @@
           },
           "conditions": [
             {
-              "id": "058d3c99-f062-46e1-b646-dc0f87a82c40",
+              "id": "5d27fcf5-1eb5-4f4b-9069-65ca7e994cee",
               "leftValue": "={{ $runIndex < 2 }}",
               "rightValue": "",
               "operator": {
@@ -664,12 +689,12 @@
       }
     },
     {
-      "id": "48ba0b05-a162-4432-aaf1-5da9003f6e38",
+      "id": "38c1f455-2a86-4555-bd7c-b856fecbe58c",
       "name": "Fix",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1920,
+        2160,
         400
       ],
       "parameters": {
@@ -685,7 +710,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "={{ $json.outputFile }}",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), $json.outputFile].filter(Boolean).join('\\n') }}",
             "extra": "REMEDIATION (REM-FIX): the previous attempt was rejected. Fix every finding in the context files, then report as usual."
           },
           "matchingColumns": [],
@@ -758,28 +783,34 @@
       }
     },
     {
-      "id": "be2c0afd-6495-4f76-aa17-310d9a17d80a",
+      "id": "b4df8379-2637-42f7-acb0-e2103de713a8",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2400,
+        2640,
         260
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "3df2c68d-a4be-4502-8c00-8dc38ea7b36e",
+              "id": "50b7df75-b029-4c9d-b9c2-1a22645b1758",
               "name": "workflow",
               "value": "BUILD",
               "type": "string"
             },
             {
-              "id": "28e031e2-2bd2-4dc5-94b9-6546deaec856",
+              "id": "05033584-a79e-4407-bbfb-59b3b8ea954b",
               "name": "ok",
               "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "901d5cbe-3135-44d5-aeb3-d0a678650e6a",
+              "name": "summary",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "type": "string"
             }
           ]
         },
@@ -788,12 +819,28 @@
       }
     },
     {
-      "id": "85dd7822-3f37-4d98-a6cc-86f507f4d343",
-      "name": "Note 15",
+      "id": "f04886a7-4ca6-40d0-a8de-e2dc66b76eae",
+      "name": "Note 16",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         180,
+        -240
+      ],
+      "parameters": {
+        "content": "## Gather context\ngit + files, no model call. Every agent reads `context.md`.",
+        "width": 220,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "f6c68884-c9ce-4749-b8ea-a4936c3a20f3",
+      "name": "Note 17",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
         -240
       ],
       "parameters": {
@@ -804,12 +851,12 @@
       }
     },
     {
-      "id": "2f34dfda-c14f-47d8-9458-3e72ce9e9d2c",
-      "name": "Note 16",
+      "id": "62180941-21c1-49a5-ab8c-42967a08caa4",
+      "name": "Note 18",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        660,
+        900,
         -240
       ],
       "parameters": {
@@ -820,12 +867,12 @@
       }
     },
     {
-      "id": "e004ea31-d32b-4adc-9085-fdc910c352c7",
-      "name": "Note 17",
+      "id": "72ef6eff-f687-4d58-818c-678713e4ce6f",
+      "name": "Note 19",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1620,
+        1860,
         -240
       ],
       "parameters": {
@@ -836,12 +883,12 @@
       }
     },
     {
-      "id": "3f1cfafe-995f-4884-a57e-7dbc40e25bb3",
-      "name": "Note 18",
+      "id": "ce1efa79-3438-4a16-ae68-feb08e139664",
+      "name": "Note 20",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2100,
+        2340,
         -240
       ],
       "parameters": {
@@ -852,12 +899,12 @@
       }
     },
     {
-      "id": "6143bd53-27ec-498d-971c-285cd34a7117",
-      "name": "Note 19",
+      "id": "36baa5e2-eff0-4230-aacf-4475777d233c",
+      "name": "Note 21",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1620,
+        1860,
         200
       ],
       "parameters": {
@@ -870,6 +917,17 @@
   ],
   "connections": {
     "Start": {
+      "main": [
+        [
+          {
+            "node": "Gather Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Context": {
       "main": [
         [
           {
@@ -993,7 +1051,7 @@
       "main": [
         [
           {
-            "node": "Done",
+            "node": "Built",
             "type": "main",
             "index": 0
           }

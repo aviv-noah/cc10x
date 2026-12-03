@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "23b61870-182f-4577-924c-42e45168abd4",
+      "id": "05bd9956-4d44-4ebb-b000-0bc37f1fc327",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,12 +17,25 @@
       }
     },
     {
-      "id": "43438c63-b4a9-4e10-90ef-7c8988e58ace",
+      "id": "1b0616f6-8b3a-4810-9226-c2756dd1232b",
+      "name": "Gather Context",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "=node \"%CC10X_N8N_ROOT%\\n8n\\run-agent.mjs\" context {{ JSON.stringify($('Start').first().json).base64Encode() }}"
+      }
+    },
+    {
+      "id": "c1617fb2-6f50-4f2f-b940-291ff9c7f68f",
       "name": "Orient",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        240,
+        480,
         0
       ],
       "parameters": {
@@ -38,7 +51,7 @@
             "task": "={{ $('Start').first().json.request }}",
             "workspace": "={{ $('Start').first().json.workspace }}",
             "runId": "={{ $('Start').first().json.runId }}",
-            "contextFiles": "",
+            "contextFiles": "={{ [($('Gather Context').isExecuted ? JSON.parse($('Gather Context').first().json.stdout).contextFile : ''), ''].filter(Boolean).join('\\n') }}",
             "extra": ""
           },
           "matchingColumns": [],
@@ -111,21 +124,68 @@
       }
     },
     {
-      "id": "9be203fe-a617-4381-aec6-c51624bfef20",
-      "name": "Done",
+      "id": "55539a1c-b7fa-4ac7-869c-135554671d63",
+      "name": "Answered?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "60692a75-9d3a-4439-a708-6be03c640994",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "8df1e6c6-4b53-4eb0-a275-609eb6aa05d3",
+      "name": "Explained",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        0
+        960,
+        -100
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "12b8a071-af55-4604-bc52-3dfbc18ef9e7",
+              "id": "2a77da45-5daf-4052-904f-c090afdca2f8",
               "name": "workflow",
               "value": "ORIENT",
+              "type": "string"
+            },
+            {
+              "id": "4e9c6594-d2c2-4a20-9774-80ea9940cd9e",
+              "name": "ok",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "d2cbbef9-d4ed-4b1f-a82a-6b85b209d0ef",
+              "name": "summary",
+              "value": "={{ 'Orientation below (read-only, nothing changed). To act on it: /cc10x BUILD|DEBUG|PLAN: …' }}",
               "type": "string"
             }
           ]
@@ -135,8 +195,44 @@
       }
     },
     {
-      "id": "4e046e88-be6c-4034-b81c-ed78561ef40e",
-      "name": "Note 4",
+      "id": "73f8a6e3-27f4-405c-b436-8c567546d7b6",
+      "name": "Stopped",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        120
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63a7702c-d403-4d5e-9e21-157210405ffa",
+              "name": "workflow",
+              "value": "ORIENT",
+              "type": "string"
+            },
+            {
+              "id": "7f272912-a6e7-4080-a7b8-75afb64d5f39",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "2d672639-deb9-49f3-8438-c57d649409d0",
+              "name": "summary",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "37960058-f847-4eaa-8266-257ea3b79491",
+      "name": "Note 7",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -144,15 +240,58 @@
         -240
       ],
       "parameters": {
-        "content": "## Orient\nRead-only: maps and explains the code. Never edits.",
+        "content": "## Gather context\ngit + files, no model call. Every agent reads `context.md`.",
+        "width": 220,
+        "height": 400,
+        "color": 7
+      }
+    },
+    {
+      "id": "53dd639a-9583-4440-a4eb-26976543f71e",
+      "name": "Note 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -240
+      ],
+      "parameters": {
+        "content": "## Explain\nMaps the files, traces one layer of callers, explains in the project's own words.",
         "width": 460,
         "height": 400,
         "color": 5
+      }
+    },
+    {
+      "id": "bb978444-5e1e-41a8-b471-c2be24616dba",
+      "name": "Note 9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -240
+      ],
+      "parameters": {
+        "content": "## Answer\nNever edits.",
+        "width": 220,
+        "height": 500,
+        "color": 4
       }
     }
   ],
   "connections": {
     "Start": {
+      "main": [
+        [
+          {
+            "node": "Gather Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Context": {
       "main": [
         [
           {
@@ -167,7 +306,25 @@
       "main": [
         [
           {
-            "node": "Done",
+            "node": "Answered?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answered?": {
+      "main": [
+        [
+          {
+            "node": "Explained",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped",
             "type": "main",
             "index": 0
           }
