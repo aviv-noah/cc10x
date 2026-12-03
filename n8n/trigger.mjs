@@ -18,7 +18,7 @@ const req = http.request(url, { method: 'POST', headers: { 'content-type': 'appl
   res.on('end', () => {
     let r;
     try { r = JSON.parse(data); } catch { console.log(`HTTP ${res.statusCode}\n${data}`); process.exit(1); }
-    console.log(`-> ${r.workflow} workflow: ${r.ok ? 'DONE' : 'STOPPED'}\n${r.summary || `${r.agent}: ${r.status}`}\nReports: ${r.runDir}\n\n${r.output || ''}`);
+    console.log(`-> ${r.workflow} workflow: ${r.ok ? 'DONE' : 'STOPPED'}\n${r.summary || `${r.agent}: ${r.status}`}${r.runDir ? `\nReports: ${r.runDir}` : ''}\n\n${r.outputFile ? r.output || '' : ''}`);
     process.exit(r.ok ? 0 : 1);
   });
 });

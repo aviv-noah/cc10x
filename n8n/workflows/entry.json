@@ -4,7 +4,7 @@
   "active": true,
   "nodes": [
     {
-      "id": "cf96a02e-8d5c-4ae9-a0a8-430d08d6a50c",
+      "id": "2cc51a63-1068-4507-b521-b6ea56fc65b6",
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -18,10 +18,10 @@
         "responseMode": "lastNode",
         "options": {}
       },
-      "webhookId": "9ea326af-deae-473f-97ff-69a39d28b2f3"
+      "webhookId": "c4ed8c47-bfd1-4f9d-8e45-b0cc5bff4c44"
     },
     {
-      "id": "6a1128dc-3b43-4b21-9fcd-5c204ab9148b",
+      "id": "cbbf312a-1b17-499b-99e4-e2009f7ff98d",
       "name": "Normalize",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -33,25 +33,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "76699e0d-1191-4d05-af71-9243fcf0f9ff",
+              "id": "5d4df4d4-92dd-492b-ac60-6f907871d4ac",
               "name": "request",
               "value": "={{ ($json.body.request || '').replace(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):\\s*/i, '') }}",
               "type": "string"
             },
             {
-              "id": "3c3dff90-2d00-47a9-a6f0-ae2710c20c83",
+              "id": "c58be02d-9221-4f6f-81df-9e86cea14c5d",
               "name": "workflow",
               "value": "={{ ((($json.body.request || '').match(/^\\s*(BUILD|DEBUG|REVIEW|PLAN|QA|TRIAGE|ORIENT):/i) || [])[1] || $json.body.workflow || '').toUpperCase() }}",
               "type": "string"
             },
             {
-              "id": "17922769-681d-4d7b-885a-620685673133",
+              "id": "a9c8451c-e61e-48f2-a4ec-4799c9b593bb",
               "name": "workspace",
               "value": "={{ $json.body.workspace }}",
               "type": "string"
             },
             {
-              "id": "b9389974-96ae-49d4-839d-f38e6f0215d3",
+              "id": "d9e52f59-5503-4e41-a5ae-724e933fb884",
               "name": "runId",
               "value": "={{ $now.toFormat('yyyyMMdd-HHmmss') }}-{{ $execution.id }}",
               "type": "string"
@@ -63,7 +63,7 @@
       }
     },
     {
-      "id": "4ad90928-fabe-4be7-bf14-266fc04fd49c",
+      "id": "2377d402-599e-4e2e-a19a-8ceca7da7065",
       "name": "Workflow given?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -81,7 +81,7 @@
           },
           "conditions": [
             {
-              "id": "3a97b8ad-e352-4492-8590-ed59f395f8e0",
+              "id": "cd852048-406e-4be7-98f2-92f89e3355cb",
               "leftValue": "={{ !!$json.workflow }}",
               "rightValue": "",
               "operator": {
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "8c2f6974-b17d-4feb-a8a7-9e262b88b429",
+      "id": "5b2b6c1b-5639-4fc3-83f1-d5774c095109",
       "name": "Router",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -192,7 +192,7 @@
       }
     },
     {
-      "id": "4cb2ad68-d796-487b-904b-34ae5567d80b",
+      "id": "b2b2f217-af1e-49c8-bd9c-60ff4788d56b",
       "name": "Context",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -204,25 +204,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "51b6ad65-e360-47fc-a92e-08b7e6f1c762",
+              "id": "7387aa89-e4fc-42b3-ba7d-d8428fd9d876",
               "name": "request",
               "value": "={{ $('Normalize').first().json.request }}",
               "type": "string"
             },
             {
-              "id": "93aef78d-c663-4590-9931-0742eea806dd",
+              "id": "7682ee5d-e93c-42eb-b86b-d45fc9b24291",
               "name": "workspace",
               "value": "={{ $('Normalize').first().json.workspace }}",
               "type": "string"
             },
             {
-              "id": "3b174316-eeef-468b-b778-dbb671b15be2",
+              "id": "20f62f5f-cd56-4d96-8e3a-6ec479777666",
               "name": "runId",
               "value": "={{ $('Normalize').first().json.runId }}",
               "type": "string"
             },
             {
-              "id": "e7a15092-5b4c-4e98-8543-905ad708143e",
+              "id": "31fc385c-2324-48fa-9f91-cca0a64675d7",
               "name": "workflow",
               "value": "={{ $('Normalize').first().json.workflow || $json.status }}",
               "type": "string"
@@ -234,7 +234,7 @@
       }
     },
     {
-      "id": "74663b9f-2a47-4222-8b3d-85b519830525",
+      "id": "b28fe51d-2c4f-4299-b16c-1051d29fc0b7",
       "name": "Pick Workflow",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -249,7 +249,7 @@
       }
     },
     {
-      "id": "22e9ed22-fbb2-4d42-89af-47a8bf559d33",
+      "id": "1c415dc9-7c24-424e-8325-19b18e38326b",
       "name": "Note 7",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -265,7 +265,7 @@
       }
     },
     {
-      "id": "75a9cf24-b3f1-43ef-9d32-ac458a45caaa",
+      "id": "3ca3a558-f9ea-4318-b874-736fac0ca8a2",
       "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -281,7 +281,7 @@
       }
     },
     {
-      "id": "e8ad2d1e-6cf2-40e5-b0c8-18170d4f284c",
+      "id": "88121e14-2739-43fe-8afa-db916f63bc8e",
       "name": "Note 9",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -297,7 +297,7 @@
       }
     },
     {
-      "id": "138e1f9f-d80e-4c6d-a112-3ffc8ba54e0a",
+      "id": "9ede25e3-2e54-4ea1-b403-db0c11290a26",
       "name": "ORIENT",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -315,7 +315,7 @@
       }
     },
     {
-      "id": "e4f707b8-0868-4961-af12-5f747d0b63be",
+      "id": "5705b56b-2f4f-412f-8693-22371f7c78ed",
       "name": "BUILD",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -333,7 +333,7 @@
       }
     },
     {
-      "id": "b0ba3873-3b58-4477-bfb8-039c38b3142a",
+      "id": "3909bbad-1a50-46b6-83c5-6cd705e1959c",
       "name": "DEBUG",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -351,7 +351,7 @@
       }
     },
     {
-      "id": "b5d0fc1f-b537-411f-a01e-90f4dfe246e2",
+      "id": "71906252-d453-421c-9496-b188cd1037a7",
       "name": "REVIEW",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -369,7 +369,7 @@
       }
     },
     {
-      "id": "a4e8f186-4e51-4d5a-ae3b-9704bc787a73",
+      "id": "b6cf4699-e3f2-4a89-b28f-4743f5503052",
       "name": "PLAN",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -387,7 +387,7 @@
       }
     },
     {
-      "id": "be7abeac-1d9b-4283-952f-55202d365d0e",
+      "id": "142dd3e2-96f5-4be7-afb7-42b9dac40695",
       "name": "QA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -405,7 +405,7 @@
       }
     },
     {
-      "id": "53bba9d7-3d56-4839-ae61-46504f80bc6b",
+      "id": "4cf1342e-2be8-4393-93d3-789aab3def6f",
       "name": "TRIAGE",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,

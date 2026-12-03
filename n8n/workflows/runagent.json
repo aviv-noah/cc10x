@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "74160587-a746-4c20-a19f-75ea3bcf6d87",
+      "id": "84e91155-15af-4262-9563-b2fd16b53151",
       "name": "Input",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -38,7 +38,7 @@
       }
     },
     {
-      "id": "9d6ee21a-df6f-447b-9ba5-b70e0c3403db",
+      "id": "cc46a5a8-7880-4711-bcfc-12188c2a3d45",
       "name": "Prepare Prompt",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -51,7 +51,7 @@
       }
     },
     {
-      "id": "11f8d68a-a993-4b77-9aa6-77b7de063934",
+      "id": "03793d21-6363-4c7e-9e35-f88dea72b512",
       "name": "Call Copilot",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -64,7 +64,7 @@
       }
     },
     {
-      "id": "3d677f87-0d31-4fa8-96db-0103f2c6b3c4",
+      "id": "4bfb2caa-35d1-43b1-834e-2eaedcdd92d9",
       "name": "Check Verdict",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -77,7 +77,7 @@
       }
     },
     {
-      "id": "662c30d3-55b8-4382-9772-5bf6a1977113",
+      "id": "b969f3fe-1573-468f-b9b1-49ea29906a56",
       "name": "Note 5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -93,7 +93,7 @@
       }
     },
     {
-      "id": "5b724b02-d848-4b92-9422-99f3b3f2e80c",
+      "id": "ba6c747a-2cde-4598-92be-96384e85ea0b",
       "name": "Note 6",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -109,7 +109,7 @@
       }
     },
     {
-      "id": "ffe7d9fc-e72e-451b-a502-fa74edf5f538",
+      "id": "92fbaed9-2dd6-4300-aa8b-21c06b9c21cd",
       "name": "Note 7",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -125,7 +125,7 @@
       }
     },
     {
-      "id": "0f021ef9-7d72-4004-997e-375f7ed55b4f",
+      "id": "ab998808-4e06-4d0f-a0c5-d4ada54b366e",
       "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

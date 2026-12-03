@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "7fba4199-be6a-4cb7-88dc-09fa31eb221c",
+      "id": "c199fcf7-5d14-488a-a6a8-221965a0390b",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "0a09e92c-116e-4478-911b-ed3c4b524032",
+      "id": "39115dc9-74e4-4ace-bba2-174c72c3a399",
       "name": "Gather Context",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "42a40173-8678-49a9-a5f7-979ed36b7886",
+      "id": "74ab887b-4576-4d2c-b0d7-9743016cf749",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -124,7 +124,7 @@
       }
     },
     {
-      "id": "9516b7ca-0ca4-49a3-81ef-3e9ab39c0f38",
+      "id": "94f759d9-16f5-467b-b6d6-ae77906ac9f5",
       "name": "Verdict",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -145,7 +145,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "61687c2f-5757-4151-9257-f43ea11fbb64",
+                    "id": "052badd9-a120-46b3-8d30-0a933292e024",
                     "leftValue": "={{ $json.status === 'APPROVE' }}",
                     "rightValue": "",
                     "operator": {
@@ -170,7 +170,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "27eb970f-6bf5-40ff-b839-7cd578b02b3f",
+                    "id": "d16780d2-b959-41d5-afc7-a69b7ef62966",
                     "leftValue": "={{ $json.status === 'CHANGES_REQUESTED' }}",
                     "rightValue": "",
                     "operator": {
@@ -195,7 +195,7 @@
       }
     },
     {
-      "id": "834c4e91-323f-4e53-bf46-db15271a7234",
+      "id": "06da8637-93d7-4eb7-ba4b-7933d8d764e4",
       "name": "Approved",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -207,19 +207,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "c36bd8f6-33ee-4021-8540-d3212d04d2e7",
+              "id": "729b1ea5-2273-4c80-a4eb-d1792f29fb87",
               "name": "workflow",
               "value": "REVIEW",
               "type": "string"
             },
             {
-              "id": "cb3c9b1c-6a13-4327-8624-f52a007de101",
+              "id": "a4ae6541-7757-44a3-98ea-6741f6b0d26c",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "b08ff227-b572-4ba4-9687-495b9e05c083",
+              "id": "b2d13de4-f541-4e09-b835-8a397225ca23",
               "name": "summary",
               "value": "={{ 'Approved: no blocking findings (confidence ' + ($json.fields.CONFIDENCE || 'n/a') + '). Report: ' + $json.outputFile }}",
               "type": "string"
@@ -231,7 +231,7 @@
       }
     },
     {
-      "id": "c6361438-3bbc-46e7-b55c-4a1d32907199",
+      "id": "bdcb741e-d0fc-45c4-9d59-f80ffb6e17fb",
       "name": "Changes Requested",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -243,19 +243,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "8b39eb0b-b1f1-480f-8299-d7afdeac2a90",
+              "id": "a4ac3655-d3e6-4e5a-b443-fecf3ca734f1",
               "name": "workflow",
               "value": "REVIEW",
               "type": "string"
             },
             {
-              "id": "abf43786-594e-42d9-8ead-8f0e00bbdbf2",
+              "id": "bafa8c63-a4bd-48c5-81cf-c60565774fd3",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "a403b7ca-a758-4f1a-8321-9de99402124c",
+              "id": "87e54825-05d5-41d3-b7e8-a1ba039a7db0",
               "name": "summary",
               "value": "={{ 'Changes requested (' + $json.criticalCount + ' critical). To fix them: /cc10x BUILD: fix the review findings in ' + $json.outputFile }}",
               "type": "string"
@@ -267,7 +267,7 @@
       }
     },
     {
-      "id": "d55a8ab0-c060-41cc-9118-c92468b6308f",
+      "id": "7a330b35-aea0-46dc-8c23-29601b4e61b9",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -279,21 +279,21 @@
         "assignments": {
           "assignments": [
             {
-              "id": "eb8f987a-e8c5-42f3-88a6-d8fe614d7130",
+              "id": "c0256cec-b2e5-4a2a-8abb-5d06b5ca066e",
               "name": "workflow",
               "value": "REVIEW",
               "type": "string"
             },
             {
-              "id": "8c1572c9-85bd-46c0-b622-1797174f33dd",
+              "id": "21b95526-3686-4782-a122-95b2512068c8",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "df2e1dcf-9ef0-4e3c-9963-27fb6b05c7b3",
+              "id": "1a65db4b-372d-41f7-bb0c-d858ca428409",
               "name": "summary",
-              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). ' + ($json.outputFile ? 'Details: ' + String($json.outputFile).split('\\n').join(' and ') : $json.output) }}",
               "type": "string"
             }
           ]
@@ -303,7 +303,7 @@
       }
     },
     {
-      "id": "8af44ec2-db85-44e1-982c-f2e69ade1924",
+      "id": "42ab1ac2-cd92-4561-a796-6860807da029",
       "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -319,7 +319,7 @@
       }
     },
     {
-      "id": "a18fa6e0-9452-49fd-b377-fd6542c588d9",
+      "id": "bc54bd78-29ef-4d78-9ee8-152855ffb11b",
       "name": "Note 9",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -335,7 +335,7 @@
       }
     },
     {
-      "id": "094c502e-d68f-4189-96e9-fd12bd842aa9",
+      "id": "b1dd8bb2-5c45-4b22-af60-bbabf04d2e88",
       "name": "Note 10",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

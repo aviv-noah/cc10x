@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "865462e6-fc6a-4167-bc6d-689142b86796",
+      "id": "b17ee29e-3e07-4230-9f95-400edaecee5e",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "751be168-0b1b-4c81-a89c-09de11f3419d",
+      "id": "d2026625-9dda-4c83-9da7-afe61cbc4970",
       "name": "Gather Context",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "4c3d1b4b-ad01-42b6-a4c2-6385b3da110f",
+      "id": "50fbd84f-7355-4183-b685-a18e5ef0f4c7",
       "name": "Researcher",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -124,7 +124,7 @@
       }
     },
     {
-      "id": "186150a2-4516-4b71-86e1-ca5233b72ed9",
+      "id": "be783d39-7fac-4ce5-9cdd-d0e277cd1616",
       "name": "Researcher ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -142,7 +142,7 @@
           },
           "conditions": [
             {
-              "id": "acadb47c-285a-4e9b-a9e8-f1634d165cf3",
+              "id": "53c9a92e-c850-4ee2-b5db-ee25f19f477f",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -159,7 +159,7 @@
       }
     },
     {
-      "id": "f6a21d20-1bc5-47a3-a348-a7654ce35ce6",
+      "id": "bf00c3df-716b-43bb-86c3-2a466c565a87",
       "name": "Note 5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -175,7 +175,7 @@
       }
     },
     {
-      "id": "47432bb7-4412-4387-85c2-265c3c0a7d11",
+      "id": "79e65c58-c68f-485d-a978-a0be48decd5b",
       "name": "QA Plan",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -269,7 +269,7 @@
       }
     },
     {
-      "id": "27738978-6d7c-494e-a2e5-80299f900382",
+      "id": "42a835f2-9782-4aed-9f8d-3e6f3a28b175",
       "name": "QA Plan ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -287,7 +287,7 @@
           },
           "conditions": [
             {
-              "id": "9f2531fb-5c69-4b7c-9dab-157ffd807347",
+              "id": "9dc4e637-8542-4669-ba6f-8b5f5aa9780c",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -304,7 +304,7 @@
       }
     },
     {
-      "id": "2544a096-9b27-4377-874e-a807d34d02bf",
+      "id": "c83a83ba-e6ea-4b08-b8e2-7ea6467cb4ab",
       "name": "Note 8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -320,7 +320,7 @@
       }
     },
     {
-      "id": "e0b3f5ef-7aa3-4120-9158-4c0d5359c8ae",
+      "id": "bf497420-1f87-4b15-a154-a4d3990bfe04",
       "name": "Plan Review",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -414,7 +414,7 @@
       }
     },
     {
-      "id": "7ea14b99-9267-4d93-9d4e-1e4cd8a8e653",
+      "id": "75c7824a-169d-4447-89c1-b4a5cca35796",
       "name": "Plan Review ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -432,7 +432,7 @@
           },
           "conditions": [
             {
-              "id": "6ecfee11-9a36-4b7f-9504-c3a0779e1a21",
+              "id": "020985ab-c303-4421-b4f8-e5a71a8bdff7",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -449,7 +449,7 @@
       }
     },
     {
-      "id": "b4e66517-c2cb-46d2-8a36-33aae213c3a0",
+      "id": "bf409920-a714-4917-82af-20318d903fa2",
       "name": "Note 11",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -465,7 +465,7 @@
       }
     },
     {
-      "id": "92898fb5-2c34-4ed8-bb2a-e0d46552d9d7",
+      "id": "3990f8de-a730-4d2d-b225-c07fe063135e",
       "name": "Preflight",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -559,7 +559,7 @@
       }
     },
     {
-      "id": "2dbd6bc9-d2b7-4b9b-bfd4-8d7121e6d8d3",
+      "id": "e38a3bea-adda-40ca-b513-9606eb4e9833",
       "name": "Preflight ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -577,7 +577,7 @@
           },
           "conditions": [
             {
-              "id": "132ed7a2-5d36-4689-9e62-b74d1c456fe4",
+              "id": "af699e70-f278-4b5f-bddc-859a3bc59fc5",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -594,7 +594,7 @@
       }
     },
     {
-      "id": "10f4157c-ed37-4e40-aa26-8c1094b89654",
+      "id": "414a1712-eb3e-472e-a25d-d610f6bcc345",
       "name": "Note 14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -610,7 +610,7 @@
       }
     },
     {
-      "id": "8a6d91b4-fd44-4c84-aee4-dd2ad859cf66",
+      "id": "f18af2f9-f739-4dd3-90c4-94ea9fd6bdda",
       "name": "Harness",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -704,7 +704,7 @@
       }
     },
     {
-      "id": "44d977b9-7751-4815-992d-3921e4253456",
+      "id": "8cd1c6e1-d314-492e-85aa-ed5d95bd0c59",
       "name": "Harness ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -722,7 +722,7 @@
           },
           "conditions": [
             {
-              "id": "bde19f50-fb3b-4249-8aba-f6f24f75a5a7",
+              "id": "a0b08bde-5a08-4081-9c51-861974d51e10",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -739,7 +739,7 @@
       }
     },
     {
-      "id": "1f03abb0-0624-40d1-ba37-4516116ac798",
+      "id": "271afb83-88ee-41f0-8e7a-edcfaace0ae5",
       "name": "Note 17",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -755,7 +755,7 @@
       }
     },
     {
-      "id": "3b1eb20d-68ae-499a-9abd-17656eacc149",
+      "id": "79bca22f-daa0-4703-a559-3ac0a390425f",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -849,7 +849,7 @@
       }
     },
     {
-      "id": "7cbd590f-1d11-44ad-8b45-7f907e3f112e",
+      "id": "3fee9eae-6e61-40a8-86b2-d5046fc8ffd1",
       "name": "Hunter",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -943,7 +943,7 @@
       }
     },
     {
-      "id": "392dc4e7-15ae-469c-97e4-fda8958f30f8",
+      "id": "f6dbcc15-1ca2-4caa-b5c8-3b1a3ead2d21",
       "name": "Merge Review",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -956,7 +956,7 @@
       }
     },
     {
-      "id": "fa46312e-bbd6-4ac2-bdf3-7c9019a40906",
+      "id": "b359fa4c-eeed-460e-817b-8c624ba0b2f6",
       "name": "Harness clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -974,7 +974,7 @@
           },
           "conditions": [
             {
-              "id": "71976b7b-1603-4f88-9369-d27c83f5f73c",
+              "id": "3c45d902-4d1c-45cc-a6ec-62c5e60040ce",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -991,7 +991,7 @@
       }
     },
     {
-      "id": "23bfc1ea-15ef-4270-b8a7-3601b8dbc80c",
+      "id": "bfaafb82-ea6f-44a8-aea3-13b4ef3dab75",
       "name": "Executor",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -1085,7 +1085,7 @@
       }
     },
     {
-      "id": "7bdc5256-6cfc-4651-895e-f6bc27ed0997",
+      "id": "9539a637-066e-40f8-8711-f47547d919a0",
       "name": "QA Outcome",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -1106,7 +1106,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "6d3a51bc-a8a6-43b2-8485-ac7705f735df",
+                    "id": "604cac6e-69fc-48d9-a2e1-e1b80e32f48a",
                     "leftValue": "={{ $json.status === 'PASS' }}",
                     "rightValue": "",
                     "operator": {
@@ -1131,7 +1131,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "dbc7d0f6-76e6-45ca-bd32-b043f4b763d1",
+                    "id": "8c90a523-3db7-4489-a84f-c5d6938ab89d",
                     "leftValue": "={{ $json.status === 'FAIL' }}",
                     "rightValue": "",
                     "operator": {
@@ -1156,7 +1156,7 @@
       }
     },
     {
-      "id": "9a99830e-027e-4410-ab44-071ac7d1edb7",
+      "id": "0951b378-c3c0-40d4-8088-6e164491eb62",
       "name": "All Passed",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -1168,19 +1168,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "62429686-a94e-4a1a-bc43-2da423a14bce",
+              "id": "8c96e43a-c5ea-43dd-b52f-5beffbc9717c",
               "name": "workflow",
               "value": "QA",
               "type": "string"
             },
             {
-              "id": "d5d22df1-d5a8-40bd-b546-f510e25146c6",
+              "id": "f5c57e4c-4aa5-4127-8356-236188aa3787",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "0f9ce66b-ee3e-4f05-8d98-558b1a669b22",
+              "id": "9c3b3d8d-be53-4a77-a898-0907628407bd",
               "name": "summary",
               "value": "={{ 'QA passed: every scenario is green. Report: ' + $json.outputFile }}",
               "type": "string"
@@ -1192,7 +1192,7 @@
       }
     },
     {
-      "id": "3c49c4bd-fa87-4eaa-b9e9-06dec903f640",
+      "id": "081e7160-7507-42b6-85e6-4ce64c355335",
       "name": "Bugs Found",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -1204,19 +1204,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "24773839-585f-48a0-9dd9-88f939e08430",
+              "id": "8a259d0a-5a45-49af-bd3a-160e030978e5",
               "name": "workflow",
               "value": "QA",
               "type": "string"
             },
             {
-              "id": "863c30ad-66bb-47d2-b0b8-1005770be8bc",
+              "id": "c1855040-a060-4fac-b9cc-fceb74c42391",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "2e8ba05e-dcfc-4a38-8f3f-953cc8b48a05",
+              "id": "a6717ca8-eba3-4dec-a102-ef56d545c914",
               "name": "summary",
               "value": "={{ 'QA found failing scenarios; bug candidates and repro steps are in ' + $json.outputFile + '. To fix one: /cc10x DEBUG: <bug>' }}",
               "type": "string"
@@ -1228,7 +1228,7 @@
       }
     },
     {
-      "id": "1b432301-9730-4e7b-bbd6-381fa937edba",
+      "id": "34eeb8ee-8c97-4628-8183-ccb1868b6d50",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -1240,21 +1240,21 @@
         "assignments": {
           "assignments": [
             {
-              "id": "89b8d31e-41c7-400a-a415-26d7dacddaf0",
+              "id": "271c08bf-1e54-4c36-926a-9257b2bd6761",
               "name": "workflow",
               "value": "QA",
               "type": "string"
             },
             {
-              "id": "e729751d-cf02-4f51-bfca-17a01da8899f",
+              "id": "8faf69bd-6c7b-4c5d-8c44-2417dc1d7b6e",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "90cfa96b-7e0d-47db-ad35-ff3a23cd8657",
+              "id": "02facc2e-eef4-4cd8-814b-d9655733cc5d",
               "name": "summary",
-              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). ' + ($json.outputFile ? 'Details: ' + String($json.outputFile).split('\\n').join(' and ') : $json.output) }}",
               "type": "string"
             }
           ]
@@ -1264,7 +1264,7 @@
       }
     },
     {
-      "id": "72bb21c3-6924-41bd-bafa-d2d3845979f5",
+      "id": "24940e24-413b-4257-92b6-407c5cea2c2f",
       "name": "Note 27",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -1280,7 +1280,7 @@
       }
     },
     {
-      "id": "af02ede7-dc43-4d44-b9e3-660c0909dc06",
+      "id": "ea53fc89-51af-41f6-91b6-1d35b5672300",
       "name": "Note 28",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -1296,7 +1296,7 @@
       }
     },
     {
-      "id": "553f5ece-6cfc-4e09-8d35-f7aadbbe27a2",
+      "id": "58632f21-b285-4c3c-ab71-e056b5cba5e7",
       "name": "Note 29",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -1312,7 +1312,7 @@
       }
     },
     {
-      "id": "61a6a04f-3d67-490b-b01c-dd68eb4b65c1",
+      "id": "3c33270a-0d33-4b88-b9f1-0b74769072cb",
       "name": "Note 30",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

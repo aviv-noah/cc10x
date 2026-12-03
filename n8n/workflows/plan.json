@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "d61caaf8-96ec-4bc3-8e42-6ed9df4ad6f5",
+      "id": "d8653490-07c4-4130-8f73-14d9b6aec2c0",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "ec4b039c-64b7-409f-b91f-048e5d295a7a",
+      "id": "8542142d-a0fb-4785-b67e-7001dfce3166",
       "name": "Gather Context",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "8754b99a-e10d-4710-a562-562751e0b243",
+      "id": "18959962-c294-4e2e-8176-e88ca1b9644c",
       "name": "Planner",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -124,7 +124,7 @@
       }
     },
     {
-      "id": "de0e0f8f-99c8-4bf2-902a-96ce93092d9b",
+      "id": "55f05055-7978-4bb6-bf8d-65734b701f37",
       "name": "Plan Outcome",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -145,7 +145,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "5c70dd8d-96bb-4cec-9d27-e57a95522d0b",
+                    "id": "b77907d3-805c-44f6-9075-a1b3dc44c401",
                     "leftValue": "={{ ['PLAN_CREATED', 'DECISION_RFC_CREATED'].includes($json.status) && $json.ok }}",
                     "rightValue": "",
                     "operator": {
@@ -170,7 +170,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "df463c82-dac5-486f-8a99-f42eefac1498",
+                    "id": "696ddab9-e246-4f18-9eff-c142630247c2",
                     "leftValue": "={{ $json.status === 'NEEDS_CLARIFICATION' }}",
                     "rightValue": "",
                     "operator": {
@@ -195,7 +195,7 @@
       }
     },
     {
-      "id": "cf69cdde-2458-4c04-bee5-ce1ae6fa73c0",
+      "id": "e4e269c4-c3df-4a1f-93a8-b8a4d719802e",
       "name": "Gap Review",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -289,7 +289,7 @@
       }
     },
     {
-      "id": "8f3660d6-3aa5-4291-943b-eb38834e7afb",
+      "id": "bfbd4d53-39b5-4a16-be47-e3142b10cc2b",
       "name": "Plan clean?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -307,7 +307,7 @@
           },
           "conditions": [
             {
-              "id": "89f02b56-73bc-455a-a96e-960342c4963c",
+              "id": "1ab1cb4b-e508-4520-9865-80cc7ff0682b",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -324,7 +324,7 @@
       }
     },
     {
-      "id": "7918b672-684d-44fc-b9f6-11c731e790d1",
+      "id": "cc437d66-4271-4d5e-bb60-894e94665ebf",
       "name": "Plan Ready",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -336,19 +336,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "dd01ebba-d9c4-46e4-ad49-4f86fd33d8cf",
+              "id": "6e7d44ac-e3c4-41d7-a2f4-9fb20681d04c",
               "name": "workflow",
               "value": "PLAN",
               "type": "string"
             },
             {
-              "id": "b7e9af93-823f-4411-a33e-1a3f80c69da9",
+              "id": "6b594e3f-2e50-4871-a5d6-303ab3943f7e",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "7aaa9d38-c437-4818-9eb0-7c0274b94c1a",
+              "id": "a49980d7-b68c-4a23-bf93-7a8c7b1b6595",
               "name": "summary",
               "value": "={{ 'Plan saved and reviewed: ' + ($('Planner').last().json.fields.PLAN_FILE || $('Planner').last().json.outputFile) + '. Next: /cc10x BUILD: implement the plan at ' + ($('Planner').last().json.fields.PLAN_FILE || $('Planner').last().json.outputFile) }}",
               "type": "string"
@@ -360,7 +360,7 @@
       }
     },
     {
-      "id": "da2c3fd5-5e95-487c-a65f-b841fe6e1a7b",
+      "id": "de441ea3-d16f-41fa-a724-35c0429c3b8d",
       "name": "Needs Answers",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -372,19 +372,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "47fa2f8e-8e1e-42aa-a78e-6c18510e1a40",
+              "id": "e4028a80-1641-40d4-bdab-10de240b4de0",
               "name": "workflow",
               "value": "PLAN",
               "type": "string"
             },
             {
-              "id": "4b5c1807-ff89-40c8-83bb-655106c6a83d",
+              "id": "8d9f4d96-c718-4a7b-9c87-30212e7ddf42",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "4cfd5486-e79b-4f11-a3d7-01a1ef7402ce",
+              "id": "bde4c18c-028f-49be-8289-552e138592f5",
               "name": "summary",
               "value": "={{ 'The planner needs answers first: ' + ($json.fields.USER_INPUT_NEEDED || 'see the report') + '. Re-run /cc10x PLAN: with the answers. Report: ' + $json.outputFile }}",
               "type": "string"
@@ -396,7 +396,7 @@
       }
     },
     {
-      "id": "88d337d3-1def-4c75-bbf8-17a330a0a146",
+      "id": "777043bb-262a-41ad-8869-4f22c556aeec",
       "name": "Re-plan left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -414,7 +414,7 @@
           },
           "conditions": [
             {
-              "id": "0eca1398-507c-456e-b027-5b2958080064",
+              "id": "5a5c7cd5-aac4-4216-834b-3848d8798f47",
               "leftValue": "={{ $runIndex < 1 }}",
               "rightValue": "",
               "operator": {
@@ -431,7 +431,7 @@
       }
     },
     {
-      "id": "8a3fd041-2bf1-469f-8e21-364aca200237",
+      "id": "036dcdfe-cb14-4a15-8a96-6b4ef7810ed4",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -443,21 +443,21 @@
         "assignments": {
           "assignments": [
             {
-              "id": "201c66a9-09d5-4a26-823a-e85cd90e65f4",
+              "id": "2c9baa12-4d46-44fb-8553-ae10e83a415c",
               "name": "workflow",
               "value": "PLAN",
               "type": "string"
             },
             {
-              "id": "ccd38c11-8143-4e5c-9454-09efe16ddc7d",
+              "id": "ed099061-e7b6-4051-89a9-e6dce6b3cc17",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "076bf975-788e-4aa7-be24-92133fcb01c4",
+              "id": "de2a8399-9325-4cc5-a4be-94f695c04e96",
               "name": "summary",
-              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). ' + ($json.outputFile ? 'Details: ' + String($json.outputFile).split('\\n').join(' and ') : $json.output) }}",
               "type": "string"
             }
           ]
@@ -467,7 +467,7 @@
       }
     },
     {
-      "id": "94b8964b-4a66-43a9-a4a5-ec5d9f6d2c8c",
+      "id": "e8289f0b-1a7b-4065-b7ed-3af5284f4c14",
       "name": "Note 11",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -483,7 +483,7 @@
       }
     },
     {
-      "id": "b9eb1dda-2ac0-4bd3-989d-038e87d65d12",
+      "id": "a40cd8ba-c364-4037-aa19-671924c40040",
       "name": "Note 12",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -499,7 +499,7 @@
       }
     },
     {
-      "id": "1a9c981b-0059-4ac0-97c5-d51d1546deff",
+      "id": "dcef7604-a05e-481f-b14c-0688e68fb5f7",
       "name": "Note 13",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -515,7 +515,7 @@
       }
     },
     {
-      "id": "0c7ddb5b-09f7-452f-960d-bded1286a8a9",
+      "id": "95ce608b-f3f8-4628-b646-0a5b40bc0ecf",
       "name": "Note 14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

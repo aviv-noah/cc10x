@@ -4,7 +4,7 @@
   "active": false,
   "nodes": [
     {
-      "id": "f7f5561e-d23d-48f6-81d7-7f16895ed66b",
+      "id": "b4ca3659-6029-40d6-89a9-abe4ab566a43",
       "name": "Start",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "c1fa9274-56bf-4eb8-bf3f-a4b39256156e",
+      "id": "ba2393a0-d208-4244-9fc4-0c8c8e20acb6",
       "name": "Gather Context",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "aa4d18c7-5932-4786-85c8-df7c92bd0204",
+      "id": "9d7d3a76-965a-42e4-89dd-f44df98a7054",
       "name": "Investigator",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -124,7 +124,7 @@
       }
     },
     {
-      "id": "45ab13ea-28f5-4294-972a-d2f21a98ee17",
+      "id": "285aae3e-255e-4f51-aabd-561c62379162",
       "name": "Fix Outcome",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -145,7 +145,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "b64b8936-1b09-4da8-bfb0-5f4c20711ee8",
+                    "id": "e7108eac-bd6a-49e7-85a7-6ef0cf3ffcbf",
                     "leftValue": "={{ $json.status === 'FIXED' && $json.ok }}",
                     "rightValue": "",
                     "operator": {
@@ -170,7 +170,7 @@
       }
     },
     {
-      "id": "7eeeeb3b-e843-4e16-a8a5-c8fc304cde20",
+      "id": "06db0912-6734-412b-a156-ac1bf11f37c2",
       "name": "Not Fixed",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -182,19 +182,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "37f938a0-b45c-4926-86e4-dcd6d848e345",
+              "id": "9662517d-a177-448f-a0a1-c0404ea98fe5",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
             },
             {
-              "id": "d9c3cd7b-f871-424c-9cc4-fdfa5eeb0af3",
+              "id": "0caa867b-b2cf-4bce-912c-979c6487aa6d",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "d312e745-7c88-4c9b-b8c3-fc2790dc1fd0",
+              "id": "1cd8de9c-744f-4913-bffc-0e0c872799a5",
               "name": "summary",
               "value": "={{ 'No fix yet (' + $json.status + '). Root cause so far: ' + ($json.fields.ROOT_CAUSE || 'unknown') + '. Report: ' + $json.outputFile }}",
               "type": "string"
@@ -206,7 +206,7 @@
       }
     },
     {
-      "id": "73da760f-115b-4881-b34d-92f41151c533",
+      "id": "7073161b-2ce7-4eb4-9da1-72ec859520dd",
       "name": "Reviewer",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -300,7 +300,7 @@
       }
     },
     {
-      "id": "31b5e65e-424b-4a4d-8928-127affb912c1",
+      "id": "3937e2fb-fdc5-40b2-ba06-172ae70408aa",
       "name": "Fix approved?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -318,7 +318,7 @@
           },
           "conditions": [
             {
-              "id": "7079769a-2de8-4f9d-9c6a-6bf35b5d6f1c",
+              "id": "a9504f27-90f9-443e-9e69-dbbcd9cdd096",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -335,7 +335,7 @@
       }
     },
     {
-      "id": "e0f956d2-d604-470d-9859-83011721c722",
+      "id": "0ce57d2b-fd19-492d-92a4-50e2f7cc1a14",
       "name": "Verifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -429,7 +429,7 @@
       }
     },
     {
-      "id": "ae49e69e-3719-4bcd-8a28-ec5b02f14b34",
+      "id": "538f1765-4cb9-4d0f-9a13-57c37c656cc8",
       "name": "Verified?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -447,7 +447,7 @@
           },
           "conditions": [
             {
-              "id": "cc4f498c-c54c-4925-85c1-378c6957a08c",
+              "id": "6730e9b7-18c4-4569-bd70-2f30922365fa",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -464,7 +464,7 @@
       }
     },
     {
-      "id": "c95fcb37-58aa-4684-baa4-17a0b92757fa",
+      "id": "01ca4a5d-0c57-46c8-bc86-2abe7bc571de",
       "name": "Fixed",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -476,19 +476,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "067b1228-43fc-449f-aad6-7654a8117aa6",
+              "id": "ea4ca995-e88f-4950-82cd-7f5766b8feed",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
             },
             {
-              "id": "507ae54c-2797-464a-8c9a-faf7e0a1511d",
+              "id": "94d9f198-b098-401a-990b-4c5b11da069c",
               "name": "ok",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "c0c8d11f-5a97-4ce4-94e7-b0662e003b2b",
+              "id": "685378cf-100c-4074-b927-bc27fde55956",
               "name": "summary",
               "value": "={{ 'Fixed: ' + ($('Investigator').last().json.fields.ROOT_CAUSE || 'see the report') + '. Reviewed and verified; the changes are uncommitted in ' + $('Start').first().json.workspace + ' (review with git diff).' }}",
               "type": "string"
@@ -500,7 +500,7 @@
       }
     },
     {
-      "id": "ea8bb4d3-9d3e-4edd-830a-f3394a920e54",
+      "id": "3b4270ab-7595-4fda-ac15-e9b09f31d69b",
       "name": "Retries left?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -518,7 +518,7 @@
           },
           "conditions": [
             {
-              "id": "7a6aec8c-ec47-4197-9b5c-bae756cad9f3",
+              "id": "b1f70522-419c-4ab1-bd49-26bcd2db7b47",
               "leftValue": "={{ $runIndex < 2 }}",
               "rightValue": "",
               "operator": {
@@ -535,7 +535,7 @@
       }
     },
     {
-      "id": "5e23671e-c323-4eff-b302-fb80050542db",
+      "id": "a77ded28-e24c-4d7b-9cfe-4c530d8fbecf",
       "name": "Stopped",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -547,21 +547,21 @@
         "assignments": {
           "assignments": [
             {
-              "id": "950377d3-6801-40da-ae1f-f628753493aa",
+              "id": "f7b6550f-5fd6-4ea0-aef4-aabda7247016",
               "name": "workflow",
               "value": "DEBUG",
               "type": "string"
             },
             {
-              "id": "4def7add-7715-44ca-9cd3-cd931506bd35",
+              "id": "979d68ac-e123-4436-bf9d-2f9a4275c992",
               "name": "ok",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "e2daab8e-087e-4ec3-8127-a83b0685931b",
+              "id": "12d1e2cd-5ed0-4f3f-b638-307073560a23",
               "name": "summary",
-              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). Details: ' + String($json.outputFile).split('\\n').join(' and ') }}",
+              "value": "={{ 'Stopped at ' + $json.agent + ' (' + $json.status + '). ' + ($json.outputFile ? 'Details: ' + String($json.outputFile).split('\\n').join(' and ') : $json.output) }}",
               "type": "string"
             }
           ]
@@ -571,7 +571,7 @@
       }
     },
     {
-      "id": "59c3a7a9-be7a-4167-8a15-9d2be75b7def",
+      "id": "e952db9c-e38c-4832-b9d9-f2a4fbe72c2c",
       "name": "Note 13",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -587,7 +587,7 @@
       }
     },
     {
-      "id": "c485dbd1-ca44-40ab-80cd-04ce89206f62",
+      "id": "4a39f60d-793d-4771-87a6-fe109b69b826",
       "name": "Note 14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -603,7 +603,7 @@
       }
     },
     {
-      "id": "a7236435-b3ca-4ed3-a320-5999c048c0cd",
+      "id": "ccfd0adf-294a-4162-8af4-08fe9498ded0",
       "name": "Note 15",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -619,7 +619,7 @@
       }
     },
     {
-      "id": "9d4ca0cf-cadc-4460-8139-5ce2a674168b",
+      "id": "68046ea2-970f-466d-b045-30c53654a1fb",
       "name": "Note 16",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -635,7 +635,7 @@
       }
     },
     {
-      "id": "cc26f80e-12c3-44e0-b1c9-a40fb01ba5da",
+      "id": "533c01a0-81b6-46b4-ab6f-810ed5eac912",
       "name": "Note 17",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
